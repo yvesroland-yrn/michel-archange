@@ -444,32 +444,128 @@
 </div>
 
 
-{{-- ================= SECTION INTENTION DE MESSE EN LIGNE ================= --}}
-<section class="py-5" style="background: linear-gradient(135deg, rgba(212, 169, 55, 0.08) 0%, rgba(39, 72, 184, 0.06) 100%); border-bottom: 1px solid var(--parchemin);">
-  <div class="container" style="max-width:1100px">
-    <div class="row align-items-center g-4">
-      <div class="col-lg-8">
-        <span class="badge bg-warning-subtle text-dark border border-warning px-3 py-2 rounded-pill fw-semibold mb-2">
-          <i class="bi bi-candle-fill text-danger me-1"></i> Nouveau service paroissial
-        </span>
-        <h2 class="h3 fw-bold text-dark mt-2 mb-2" style="font-family:'Cinzel',serif">
-          Faites célébrer une messe sans vous déplacer
-        </h2>
-        <p class="text-muted mb-3" style="font-size:1.05rem">
-          Vous pouvez désormais confier vos intentions de prière (Action de grâce, Repos d'un défunt, Guérison, Examen...) directement depuis chez vous. Réglez votre offrande en toute sécurité via <strong>GeniusPay</strong> (Wave, Orange Money, MTN, Moov ou Carte bancaire) et recevez immédiatement votre reçu officiel de messe.
-        </p>
-        <div class="d-flex flex-wrap gap-3 small text-muted">
-          <span><i class="bi bi-check-circle-fill text-success me-1"></i> Offrande sécurisée</span>
-          <span><i class="bi bi-check-circle-fill text-success me-1"></i> Tirage hebdomadaire garanti</span>
-          <span><i class="bi bi-check-circle-fill text-success me-1"></i> Reçu officiel PDF instantané</span>
+{{-- ================= SECTION COMMENT FONCTIONNE LA DEMANDE D'INTENTION DE MESSE ================= --}}
+<section class="py-5" style="background: linear-gradient(135deg, rgba(122, 21, 21, 0.04) 0%, rgba(197, 155, 39, 0.08) 100%); border-bottom: 1px solid var(--parchemin); border-top: 1px solid var(--parchemin);">
+  <div class="container" style="max-width:1150px">
+    
+    <!-- En-tête de section -->
+    <div class="text-center mb-4">
+      <span class="badge px-3 py-2 rounded-pill fw-bold text-uppercase" style="background: linear-gradient(135deg, var(--bordeaux) 0%, var(--bordeaux-deep) 100%); color: var(--or-clair); font-size: 0.78rem; letter-spacing: 1px; border: 1px solid var(--or);">
+        <i class="bi bi-info-circle-fill me-1"></i> Guide pratique
+      </span>
+      <h2 class="h2 fw-bold text-dark mt-2 mb-2" style="font-family:'Cinzel',serif">
+        Comment faire une demande d'intention de messe en ligne ?
+      </h2>
+      <p class="text-muted mx-auto" style="max-width: 680px; font-size: 1rem;">
+        Un processus simple, transparent et sécurisé en <strong>5 étapes</strong> pour confier vos prières à la paroisse sans vous déplacer :
+      </p>
+    </div>
+
+    <!-- Les 5 Étapes -->
+    <div class="row row-cols-1 row-cols-md-3 row-cols-lg-5 g-3">
+      
+      <!-- Étape 1 -->
+      <div class="col">
+        <div class="card h-100 border-0 shadow-sm text-center p-3 rounded-4" style="background: #FFFFFF; border-top: 4px solid var(--or) !important;">
+          <div class="d-inline-flex align-items-center justify-content-center mx-auto mb-2 rounded-circle shadow-sm" style="width: 52px; height: 52px; background: linear-gradient(135deg, var(--or) 0%, var(--or-clair) 100%); color: #420A0A;">
+            <i class="bi bi-cursor-fill fs-4"></i>
+          </div>
+          <span class="badge mx-auto px-2 py-1 mb-2 rounded-pill fw-bold text-uppercase" style="background: rgba(122, 21, 21, 0.1); color: var(--bordeaux); font-size: 0.7rem;">
+            Étape 1
+          </span>
+          <h3 class="h6 fw-bold mb-2 text-dark" style="font-family: 'Cinzel', serif;">
+            Cliquer sur « Demander »
+          </h3>
+          <p class="small text-muted mb-0" style="line-height: 1.45;">
+            Cliquez sur le bouton <strong>« Demander une intention de messe »</strong> ou sur le bouton flottant toujours disponible sur votre écran.
+          </p>
         </div>
       </div>
-      <div class="col-lg-4 text-lg-end">
-        <a href="{{ route('intentions.en-ligne.create') }}" class="btn btn-gold btn-lg py-3 px-4 fw-bold shadow-lg text-nowrap">
-          <i class="bi bi-heart-fill text-danger me-2"></i>Faire une intention de messe
-        </a>
+
+      <!-- Étape 2 -->
+      <div class="col">
+        <div class="card h-100 border-0 shadow-sm text-center p-3 rounded-4" style="background: #FFFFFF; border-top: 4px solid var(--or) !important;">
+          <div class="d-inline-flex align-items-center justify-content-center mx-auto mb-2 rounded-circle shadow-sm" style="width: 52px; height: 52px; background: linear-gradient(135deg, var(--bordeaux) 0%, var(--bordeaux-deep) 100%); color: var(--or-clair);">
+            <i class="bi bi-wallet2 fs-4"></i>
+          </div>
+          <span class="badge mx-auto px-2 py-1 mb-2 rounded-pill fw-bold text-uppercase" style="background: rgba(122, 21, 21, 0.1); color: var(--bordeaux); font-size: 0.7rem;">
+            Étape 2
+          </span>
+          <h3 class="h6 fw-bold mb-2 text-dark" style="font-family: 'Cinzel', serif;">
+            Vérifier vos fonds
+          </h3>
+          <p class="small text-muted mb-0" style="line-height: 1.45;">
+            Assurez-vous d'avoir le montant de l'offrande (ex. 3 000 FCFA) disponible sur votre compte <strong>Wave, Orange, MTN, Moov</strong> ou Carte.
+          </p>
+        </div>
       </div>
+
+      <!-- Étape 3 -->
+      <div class="col">
+        <div class="card h-100 border-0 shadow-sm text-center p-3 rounded-4" style="background: #FFFFFF; border-top: 4px solid var(--or) !important;">
+          <div class="d-inline-flex align-items-center justify-content-center mx-auto mb-2 rounded-circle shadow-sm" style="width: 52px; height: 52px; background: linear-gradient(135deg, var(--or) 0%, var(--or-clair) 100%); color: #420A0A;">
+            <i class="bi bi-pencil-square fs-4"></i>
+          </div>
+          <span class="badge mx-auto px-2 py-1 mb-2 rounded-pill fw-bold text-uppercase" style="background: rgba(122, 21, 21, 0.1); color: var(--bordeaux); font-size: 0.7rem;">
+            Étape 3
+          </span>
+          <h3 class="h6 fw-bold mb-2 text-dark" style="font-family: 'Cinzel', serif;">
+            Remplir le formulaire
+          </h3>
+          <p class="small text-muted mb-0" style="line-height: 1.45;">
+            Indiquez votre nom, votre numéro, votre intention (Action de grâce, Défunt, Santé...) et choisissez le jour et l'heure de messe voulus.
+          </p>
+        </div>
+      </div>
+
+      <!-- Étape 4 -->
+      <div class="col">
+        <div class="card h-100 border-0 shadow-sm text-center p-3 rounded-4" style="background: #FFFFFF; border-top: 4px solid var(--or) !important;">
+          <div class="d-inline-flex align-items-center justify-content-center mx-auto mb-2 rounded-circle shadow-sm" style="width: 52px; height: 52px; background: linear-gradient(135deg, var(--bordeaux) 0%, var(--bordeaux-deep) 100%); color: var(--or-clair);">
+            <i class="bi bi-shield-lock-fill fs-4"></i>
+          </div>
+          <span class="badge mx-auto px-2 py-1 mb-2 rounded-pill fw-bold text-uppercase" style="background: rgba(122, 21, 21, 0.1); color: var(--bordeaux); font-size: 0.7rem;">
+            Étape 4
+          </span>
+          <h3 class="h6 fw-bold mb-2 text-dark" style="font-family: 'Cinzel', serif;">
+            Valider le paiement
+          </h3>
+          <p class="small text-muted mb-0" style="line-height: 1.45;">
+            Confirmez la transaction en toute sécurité via <strong>GeniusPay</strong> en validant le paiement sur votre téléphone.
+          </p>
+        </div>
+      </div>
+
+      <!-- Étape 5 -->
+      <div class="col">
+        <div class="card h-100 border-0 shadow-sm text-center p-3 rounded-4" style="background: #FFFFFF; border-top: 4px solid var(--or) !important;">
+          <div class="d-inline-flex align-items-center justify-content-center mx-auto mb-2 rounded-circle shadow-sm" style="width: 52px; height: 52px; background: linear-gradient(135deg, #1F8A55 0%, #2ecc71 100%); color: #FFFFFF;">
+            <i class="bi bi-file-earmark-check-fill fs-4"></i>
+          </div>
+          <span class="badge mx-auto px-2 py-1 mb-2 rounded-pill fw-bold text-uppercase" style="background: rgba(31, 138, 85, 0.1); color: #1F8A55; font-size: 0.7rem;">
+            Étape 5
+          </span>
+          <h3 class="h6 fw-bold mb-2 text-dark" style="font-family: 'Cinzel', serif;">
+            Obtenir votre reçu officiel
+          </h3>
+          <p class="small text-muted mb-0" style="line-height: 1.45;">
+            Téléchargez immédiatement votre <strong>reçu officiel en PDF</strong> avec QR Code confirmant la prise en compte pour la célébration.
+          </p>
+        </div>
+      </div>
+
     </div>
+
+    <!-- Boutons d'Action Bien Visibles -->
+    <div class="mt-4 pt-2 text-center d-flex flex-wrap gap-3 justify-content-center align-items-center">
+      <a href="{{ route('intentions.en-ligne.create') }}" class="btn btn-gold btn-lg py-3 px-4 fw-bold shadow-lg" style="font-size: 1.05rem;">
+        <i class="bi bi-heart-fill text-danger me-2"></i>Demander une intention de messe maintenant
+      </a>
+      <button type="button" class="btn btn-outline-dark btn-lg py-3 px-4 fw-semibold shadow-sm" data-bs-toggle="modal" data-bs-target="#modalIntentionFlottante" style="font-size: 1.05rem; border: 2px solid var(--bordeaux); color: var(--bordeaux);">
+        <i class="bi bi-lightning-charge-fill text-warning me-2"></i>Formulaire rapide
+      </button>
+    </div>
+
   </div>
 </section>
 
