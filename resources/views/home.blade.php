@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Paroisse Saint Michel Archange de la BAE</title>
-<meta name="description" content="Site de la paroisse Saint Michel Archange de la BAE : horaires des messes, annonces, rendez-vous et contact.">
+<title>Paroisse Saint Vincent de Paul d'Abobo Doum�</title>
+<meta name="description" content="Site de la Paroisse Saint Vincent de Paul d'Abobo Doum� : horaires des messes, annonces, rendez-vous et contact.">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -278,8 +278,8 @@
 <nav class="navbar navbar-expand-lg navbar-dark site-nav sticky-top">
   <div class="container" style="max-width:1100px">
     <a class="navbar-brand" href="#accueil">
-      <img src="{{ asset('images/saint-michel-avatar.jpg') }}" alt="Saint Michel Archange">
-      <span class="brand-name">Saint Michel Archange<small>Paroisse de la BAE</small></span>
+      <img src="{{ asset('images/saint-vincent-logo.jpg') }}" alt="Saint Vincent de Paul">
+      <span class="brand-name">Saint Vincent de Paul<small>Abobo Doum�</small></span>
     </a>
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu" aria-controls="menu" aria-expanded="false" aria-label="Ouvrir le menu">
       <span class="navbar-toggler-icon"></span>
@@ -301,10 +301,10 @@
 {{-- ================= ACCUEIL ================= --}}
 <header id="accueil" class="hero">
   <div class="container" style="max-width:1100px">
-    <img src="{{ asset('images/saint-michel-avatar.jpg') }}" class="crest" alt="Saint Michel Archange">
-    <h1>Paroisse Saint Michel Archange</h1>
-    <p class="sub">de la BAE</p>
-    <p class="verse">« Saint Michel Archange, défendez-nous dans le combat. » <b>Une communauté qui prie, se rassemble et sert.</b></p>
+    <img src="{{ asset('images/saint-vincent-logo.jpg') }}" class="crest" alt="Saint Vincent de Paul">
+    <h1>Paroisse Saint Vincent de Paul</h1>
+    <p class="sub">d'Abobo Doum�</p>
+    <p class="verse">« Saint Vincent de Paul, défendez-nous dans le combat. » <b>Une communauté qui prie, se rassemble et sert.</b></p>
     <div class="hero-actions">
       <a href="#annonces" class="btn btn-gold btn-lg px-4"><i class="bi bi-megaphone me-2"></i>Voir les annonces</a>
       <a href="#contact" class="btn btn-outline-light-soft btn-lg px-4"><i class="bi bi-envelope me-2"></i>Nous contacter</a>
@@ -328,14 +328,14 @@
 {{-- ================= À PROPOS ================= --}}
 <section id="apropos" class="block">
   <div class="container" style="max-width:1100px">
-    <h2 class="section-title">Paroisse Saint Michel Archnage De La BAE</h2>
+    <h2 class="section-title">Paroisse Saint Vincent de Paul d'Abobo Doum�</h2>
     <p class="section-intro">Découvrez notre communauté à travers le mot de notre curé et la présentation de notre clergé.</p>
     
     <!-- Mot du curé -->
     <div class="card border-0 shadow-sm mb-5" style="border-radius: 1rem; overflow: hidden;">
       <div class="row g-0">
         <div class="col-lg-4">
-          <img src="{{ asset('images/saint-michel-avatar.jpg') }}" class="h-100 w-100 object-fit-cover" style="min-height: 300px;" alt="Le curé de la paroisse">
+          <img src="{{ asset('images/saint-vincent-logo.jpg') }}" class="h-100 w-100 object-fit-cover" style="min-height: 300px;" alt="Le curé de la paroisse">
         </div>
         <div class="col-lg-8">
           <div class="card-body p-4 p-lg-5">
@@ -348,7 +348,7 @@
             <p class="fst-italic text-muted mb-3">
               « Chers paroissiens, que la paix du Christ soit avec vous. Notre paroisse est une famille où chacun trouve sa place. 
               Ensemble, nous vivons notre foi à travers la prière, les sacrements et le service fraternel. 
-              Saint Michel Archange, notre patron, nous inspire à combattre le mal et à servir Dieu avec courage. »
+              Saint Vincent de Paul, notre patron, nous inspire à combattre le mal et à servir Dieu avec courage. »
             </p>
             <p class="mb-0">
               Bienvenue dans notre communauté. Que votre visite sur ce site soit une bénédiction pour vous.
@@ -356,7 +356,7 @@
             <div class="mt-4 pt-3 border-top">
               <strong style="font-family: 'Cinzel', serif;">Père [Nom du Curé]</strong>
               <br>
-              <small class="text-muted">Curé de la Paroisse Saint Michel Archange de la BAE</small>
+              <small class="text-muted">Curé de la Paroisse Saint Vincent de Paul d'Abobo Doum�</small>
             </div>
           </div>
         </div>
@@ -379,7 +379,7 @@
           <div class="col-md-6 col-lg-4">
             <div class="text-center">
               <div class="mb-3">
-                <img src="{{ asset('images/saint-michel-avatar.jpg') }}" class="rounded-circle" style="width: 120px; height: 120px; object-fit: cover; border: 3px solid var(--or);" alt="Curé">
+                <img src="{{ asset('images/saint-vincent-logo.jpg') }}" class="rounded-circle" style="width: 120px; height: 120px; object-fit: cover; border: 3px solid var(--or);" alt="Curé">
               </div>
               <h5 class="mb-1" style="font-family: 'Cinzel', serif;">Père [Nom]</h5>
               <p class="text-muted small mb-2">Curé</p>
@@ -391,7 +391,7 @@
           <div class="col-md-6 col-lg-4">
             <div class="text-center">
               <div class="mb-3">
-                <img src="{{ asset('images/saint-michel-avatar.jpg') }}" class="rounded-circle" style="width: 120px; height: 120px; object-fit: cover; border: 3px solid var(--gold);" alt="Vicaire">
+                <img src="{{ asset('images/saint-vincent-logo.jpg') }}" class="rounded-circle" style="width: 120px; height: 120px; object-fit: cover; border: 3px solid var(--gold);" alt="Vicaire">
               </div>
               <h5 class="mb-1" style="font-family: 'Cinzel', serif;">Père [Nom]</h5>
               <p class="text-muted small mb-2">Vicaire</p>
@@ -403,7 +403,7 @@
           <div class="col-md-6 col-lg-4">
             <div class="text-center">
               <div class="mb-3">
-                <img src="{{ asset('images/saint-michel-avatar.jpg') }}" class="rounded-circle" style="width: 120px; height: 120px; object-fit: cover; border: 3px solid var(--gold);" alt="Diacre">
+                <img src="{{ asset('images/saint-vincent-logo.jpg') }}" class="rounded-circle" style="width: 120px; height: 120px; object-fit: cover; border: 3px solid var(--gold);" alt="Diacre">
               </div>
               <h5 class="mb-1" style="font-family: 'Cinzel', serif;">Diacre [Nom]</h5>
               <p class="text-muted small mb-2">Diacre permanent</p>
@@ -430,7 +430,7 @@
             <div class="card h-100 border-0 shadow-sm" style="border-radius: .8rem;">
               <div class="card-body text-center p-3">
                 <div class="mb-3">
-                  <img src="{{ asset('images/saint-michel-avatar.jpg') }}" class="rounded-circle" style="width: 80px; height: 80px; object-fit: cover; border: 2px solid var(--or);" alt="Membre du conseil">
+                  <img src="{{ asset('images/saint-vincent-logo.jpg') }}" class="rounded-circle" style="width: 80px; height: 80px; object-fit: cover; border: 2px solid var(--or);" alt="Membre du conseil">
                 </div>
                 <h6 class="mb-1" style="font-family: 'Cinzel', serif;">[Nom Prénom]</h6>
                 <p class="text-muted small mb-2">Président</p>
@@ -446,7 +446,7 @@
             <div class="card h-100 border-0 shadow-sm" style="border-radius: .8rem;">
               <div class="card-body text-center p-3">
                 <div class="mb-3">
-                  <img src="{{ asset('images/saint-michel-avatar.jpg') }}" class="rounded-circle" style="width: 80px; height: 80px; object-fit: cover; border: 2px solid var(--or);" alt="Membre du conseil">
+                  <img src="{{ asset('images/saint-vincent-logo.jpg') }}" class="rounded-circle" style="width: 80px; height: 80px; object-fit: cover; border: 2px solid var(--or);" alt="Membre du conseil">
                 </div>
                 <h6 class="mb-1" style="font-family: 'Cinzel', serif;">[Nom Prénom]</h6>
                 <p class="text-muted small mb-2">Secrétaire</p>
@@ -462,7 +462,7 @@
             <div class="card h-100 border-0 shadow-sm" style="border-radius: .8rem;">
               <div class="card-body text-center p-3">
                 <div class="mb-3">
-                  <img src="{{ asset('images/saint-michel-avatar.jpg') }}" class="rounded-circle" style="width: 80px; height: 80px; object-fit: cover; border: 2px solid var(--or);" alt="Membre du conseil">
+                  <img src="{{ asset('images/saint-vincent-logo.jpg') }}" class="rounded-circle" style="width: 80px; height: 80px; object-fit: cover; border: 2px solid var(--or);" alt="Membre du conseil">
                 </div>
                 <h6 class="mb-1" style="font-family: 'Cinzel', serif;">[Nom Prénom]</h6>
                 <p class="text-muted small mb-2">Trésorier</p>
@@ -478,7 +478,7 @@
             <div class="card h-100 border-0 shadow-sm" style="border-radius: .8rem;">
               <div class="card-body text-center p-3">
                 <div class="mb-3">
-                  <img src="{{ asset('images/saint-michel-avatar.jpg') }}" class="rounded-circle" style="width: 80px; height: 80px; object-fit: cover; border: 2px solid var(--or);" alt="Membre du conseil">
+                  <img src="{{ asset('images/saint-vincent-logo.jpg') }}" class="rounded-circle" style="width: 80px; height: 80px; object-fit: cover; border: 2px solid var(--or);" alt="Membre du conseil">
                 </div>
                 <h6 class="mb-1" style="font-family: 'Cinzel', serif;">[Nom Prénom]</h6>
                 <p class="text-muted small mb-2">Membre</p>
@@ -509,7 +509,7 @@
               <div class="card-body p-3">
                 <div class="d-flex align-items-start gap-3">
                   <div>
-                    <img src="{{ asset('images/saint-michel-avatar.jpg') }}" class="rounded-circle" style="width: 60px; height: 60px; object-fit: cover; border: 2px solid var(--gold);" alt="Responsable">
+                    <img src="{{ asset('images/saint-vincent-logo.jpg') }}" class="rounded-circle" style="width: 60px; height: 60px; object-fit: cover; border: 2px solid var(--gold);" alt="Responsable">
                   </div>
                   <div class="flex-grow-1">
                     <span class="badge mb-1" style="background: var(--or); color: var(--nuit); font-size: 0.75rem;">Chorale</span>
@@ -529,7 +529,7 @@
               <div class="card-body p-3">
                 <div class="d-flex align-items-start gap-3">
                   <div>
-                    <img src="{{ asset('images/saint-michel-avatar.jpg') }}" class="rounded-circle" style="width: 60px; height: 60px; object-fit: cover; border: 2px solid var(--gold);" alt="Responsable">
+                    <img src="{{ asset('images/saint-vincent-logo.jpg') }}" class="rounded-circle" style="width: 60px; height: 60px; object-fit: cover; border: 2px solid var(--gold);" alt="Responsable">
                   </div>
                   <div class="flex-grow-1">
                     <span class="badge mb-1" style="background: var(--or); color: var(--nuit); font-size: 0.75rem;">Legion de Marie</span>
@@ -549,7 +549,7 @@
               <div class="card-body p-3">
                 <div class="d-flex align-items-start gap-3">
                   <div>
-                    <img src="{{ asset('images/saint-michel-avatar.jpg') }}" class="rounded-circle" style="width: 60px; height: 60px; object-fit: cover; border: 2px solid var(--gold);" alt="Responsable">
+                    <img src="{{ asset('images/saint-vincent-logo.jpg') }}" class="rounded-circle" style="width: 60px; height: 60px; object-fit: cover; border: 2px solid var(--gold);" alt="Responsable">
                   </div>
                   <div class="flex-grow-1">
                     <span class="badge mb-1" style="background: var(--or); color: var(--nuit); font-size: 0.75rem;">Serviteurs de l'Autel</span>
@@ -569,7 +569,7 @@
               <div class="card-body p-3">
                 <div class="d-flex align-items-start gap-3">
                   <div>
-                    <img src="{{ asset('images/saint-michel-avatar.jpg') }}" class="rounded-circle" style="width: 60px; height: 60px; object-fit: cover; border: 2px solid var(--gold);" alt="Responsable">
+                    <img src="{{ asset('images/saint-vincent-logo.jpg') }}" class="rounded-circle" style="width: 60px; height: 60px; object-fit: cover; border: 2px solid var(--gold);" alt="Responsable">
                   </div>
                   <div class="flex-grow-1">
                     <span class="badge mb-1" style="background: var(--or); color: var(--nuit); font-size: 0.75rem;">CEB</span>
@@ -589,7 +589,7 @@
               <div class="card-body p-3">
                 <div class="d-flex align-items-start gap-3">
                   <div>
-                    <img src="{{ asset('images/saint-michel-avatar.jpg') }}" class="rounded-circle" style="width: 60px; height: 60px; object-fit: cover; border: 2px solid var(--gold);" alt="Responsable">
+                    <img src="{{ asset('images/saint-vincent-logo.jpg') }}" class="rounded-circle" style="width: 60px; height: 60px; object-fit: cover; border: 2px solid var(--gold);" alt="Responsable">
                   </div>
                   <div class="flex-grow-1">
                     <span class="badge mb-1" style="background: var(--or); color: var(--nuit); font-size: 0.75rem;">Jeunesse</span>
@@ -609,7 +609,7 @@
               <div class="card-body p-3">
                 <div class="d-flex align-items-start gap-3">
                   <div>
-                    <img src="{{ asset('images/saint-michel-avatar.jpg') }}" class="rounded-circle" style="width: 60px; height: 60px; object-fit: cover; border: 2px solid var(--gold);" alt="Responsable">
+                    <img src="{{ asset('images/saint-vincent-logo.jpg') }}" class="rounded-circle" style="width: 60px; height: 60px; object-fit: cover; border: 2px solid var(--gold);" alt="Responsable">
                   </div>
                   <div class="flex-grow-1">
                     <span class="badge mb-1" style="background: var(--or); color: var(--nuit); font-size: 0.75rem;">Charité</span>
@@ -647,7 +647,7 @@
             @endif
             <div class="card-body p-3">
               <h6 class="card-title mb-2">{{ $a->titre }}</h6>
-              <p class="card-text small text-muted mb-2">{!! \Illuminate\Support\Str::limit(strip_tags($a->contenu), 100) !!}</p>
+              <p class="card-text small text-muted mb-2">{{ \Illuminate\Support\Str::limit(strip_tags($a->contenu), 100) }}</p>
               <small class="text-muted"><i class="bi bi-calendar3"></i> {{ $a->publie_le->format('d/m/Y') }}</small>
             </div>
           </div>
@@ -703,9 +703,9 @@
     <div class="row g-4">
       <div class="col-lg-5">
         <div class="contact-card h-100">
-          <div class="contact-line"><i class="bi bi-geo-alt-fill"></i><div><b>Adresse</b><span>Paroisse Saint Michel Archange, BAE<br>Abidjan, Côte d'Ivoire</span></div></div>
+          <div class="contact-line"><i class="bi bi-geo-alt-fill"></i><div><b>Adresse</b><span>Paroisse Saint Vincent de Paul, Abobo-Doum�<br>Abidjan, Côte d'Ivoire</span></div></div>
           <div class="contact-line"><i class="bi bi-telephone-fill"></i><div><b>Téléphone</b><a href="tel:+2250000000000">+225 00 00 00 00 00</a></div></div>
-          <div class="contact-line"><i class="bi bi-envelope-fill"></i><div><b>E-mail</b><a href="mailto:contact@paroisse-bae.ci">contact@paroisse-bae.ci</a></div></div>
+          <div class="contact-line"><i class="bi bi-envelope-fill"></i><div><b>E-mail</b><a href="mailto:contact@saintvincent-abobodoume.ci">contact@saintvincent-abobodoume.ci</a></div></div>
           <div class="contact-line mb-0"><i class="bi bi-clock-fill"></i><div><b>Secrétariat</b><span>Lundi au vendredi, 09h00 – 17h00</span></div></div>
         </div>
       </div>
@@ -755,7 +755,7 @@
           <button type="button">S'ABONNER</button>
         </div>
         <div class="mt-3">
-          <small class="text-muted">Diocèse de la BAE</small>
+          <small class="text-muted">Diocèse d'Abobo Doum�</small>
         </div>
       </div>
 
@@ -792,10 +792,10 @@
       <div class="col-lg-3 footer-section">
         <h4>Contact</h4>
         <ul>
-          <li><i class="bi bi-geo-alt me-2"></i>Paroisse Saint Michel Archange</li>
-          <li><i class="bi bi-geo-alt me-2"></i>BAE, Abidjan</li>
+          <li><i class="bi bi-geo-alt me-2"></i>Paroisse Saint Vincent de Paul</li>
+          <li><i class="bi bi-geo-alt me-2"></i>Abobo-Doum�, Abidjan</li>
           <li><i class="bi bi-telephone me-2"></i>+225 00 00 00 00 00</li>
-          <li><i class="bi bi-envelope me-2"></i>contact@paroisse-bae.ci</li>
+          <li><i class="bi bi-envelope me-2"></i>contact@saintvincent-abobodoume.ci</li>
           <li><i class="bi bi-clock me-2"></i>Lun-Ven: 09h00-17h00</li>
         </ul>
       </div>
@@ -805,7 +805,7 @@
     <div class="footer-bottom">
       <div class="row align-items-center">
         <div class="col-md-6">
-          <p class="mb-1">© {{ now()->year }} Paroisse Saint Michel Archange de la BAE. Tous droits réservés.</p>
+          <p class="mb-1">© {{ now()->year }} Paroisse Saint Vincent de Paul d'Abobo Doum�. Tous droits réservés.</p>
           <div class="developer-credit">
             <span>Développé par</span>
             <a href="https://wa.me/2250715085142" target="_blank" rel="noopener noreferrer" aria-label="Contacter le développeur sur WhatsApp" class="author-logo-wrap">

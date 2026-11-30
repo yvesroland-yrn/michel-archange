@@ -131,13 +131,14 @@ class FinanceController extends Controller {
     public function denierCulte(Request $r) {
         [$mois, $rec, $dep] = $this->periode($r);
         $rec = $rec->where('type', 'denier_culte');
-        if ($r->q) {
-            $rec = $rec->where(function($query) use ($r) {
-                $query->where('donateur_nom', 'like', "%{$r->q}%")
-                    ->orWhere('numero_carnet_bapteme', 'like', "%{$r->q}%")
-                    ->orWhereHas('fidele', function($q) use ($r) {
-                        $q->where('nom', 'like', "%{$r->q}%")
-                            ->orWhere('prenoms', 'like', "%{$r->q}%");
+        if ($r->filled('q')) {
+            $term = str_replace(['\\', '%', '_'], ['\\\\', '\\%', '\\_'], mb_substr(trim((string) $r->get('q')), 0, 100));
+            $rec = $rec->where(function($query) use ($term) {
+                $query->where('donateur_nom', 'like', "%{$term}%")
+                    ->orWhere('numero_carnet_bapteme', 'like', "%{$term}%")
+                    ->orWhereHas('fidele', function($q) use ($term) {
+                        $q->where('nom', 'like', "%{$term}%")
+                            ->orWhere('prenoms', 'like', "%{$term}%");
                     });
             });
         }

@@ -1,24 +1,28 @@
 @extends('layouts.public')
-@section('titre', 'À propos - Paroisse Saint Michel Archange de la BAE')
+@section('titre', 'À propos — Paroisse Saint Vincent de Paul d\'Abobo Doumé')
 @section('content')
 
 @php
-  $avatar = asset('images/michel.jfif');
+  $avatar = asset('images/saint-vincent-logo.jpg');
 @endphp
 
 {{-- ================= HERO BANNER ================= --}}
 <header id="accueil" class="hero-split">
   <div class="hero-left">
     <div class="hero-content">
-      <h1>A Propos</h1>
-      <p class="sub">Paroisse Saint Michel Archange BAE</p>
+      <div class="d-inline-flex align-items-center gap-2 px-3 py-1 mb-2 rounded-pill" style="background: rgba(197, 155, 39, 0.18); border: 1px solid var(--or); color: var(--or-clair); font-size: 0.8rem; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase;">
+        <i class="bi bi-geo-alt-fill"></i> Abobo-Doumé
+      </div>
+      <h1>À Propos</h1>
+      <p class="sub">Paroisse Saint Vincent de Paul — Apôtre de la Charité</p>
       <span class="hero-line"></span>
       <p class="verse">
-        « Saint Michel Archange, défendez-nous dans le combat. »
+        « Que tout se fasse dans la charité » <small style="display:block; opacity:.85; font-style:italic;">(1 Corinthiens 16, 14)</small>
+        <b>Une communauté de foi, de prière et d'amour envers notre prochain.</b>
       </p>
     </div>
   </div>
-  <div class="hero-right" style="background-image:url('{{ asset('images/banniere.jpg') }}')"></div>
+  <div class="hero-right" style="background-image:url('{{ asset('images/eglise-facade.jpg') }}')"></div>
 </header>
 
 <style>
@@ -156,8 +160,8 @@
 
 {{-- ============ En-tête + navigation interne ============ --}}
 <header class="container" style="max-width:1100px; padding-top:3rem;">
-  <h1 class="section-title mb-2">Paroisse Saint Michel Archnage De La BAE</h1>
-  <p class="section-intro mb-4">Le mot de notre curé, ceux qui nous guident et les personnes à contacter.</p>
+  <h1 class="section-title mb-2">Paroisse Saint Vincent de Paul d'Abobo Doumé</h1>
+  <p class="section-intro mb-4">Le mot de notre curé, l'équipe pastorale et les fidèles engagés au service de la charité évangélique.</p>
 </header>
 
 <div class="container" style="max-width:1100px">
@@ -173,14 +177,13 @@
       <div class="col-md-7 col-lg-8">
         <h2 class="ap-title"><i class="bi bi-quote"></i>Mot du curé</h2>
         <blockquote class="ap-quote mt-4 mb-4">
-          Chers paroissiens, que la paix du Christ soit avec vous. Notre paroisse est une famille où chacun trouve sa place.
-          Ensemble, nous vivons notre foi à travers la prière, les sacrements et le service fraternel.
-          Saint Michel Archange, notre patron, nous inspire à combattre le mal et à servir Dieu avec courage.
+          Chers paroissiens et amis de Saint Vincent de Paul d'Abobo Doumé, que la paix et la joie du Christ vivant inondent vos cœurs !<br><br>
+          Notre communauté paroissiale est un sanctuaire d'espérance, de prière et de fraternité. À la suite de notre grand patron, Saint Vincent de Paul, nous avons la mission sacrée de faire rayonner l'amour du Seigneur : <em>« Que tout ce que vous faites soit fait avec amour et charité »</em>.<br><br>
+          Que ce portail numérique resserre nos liens, facilite vos démarches spirituelles et soit pour chaque famille un pont de bénédictions et de grâce.
         </blockquote>
-        <p>Bienvenue dans notre communauté. Que votre visite sur ce site soit une bénédiction pour vous.</p>
         <p class="mb-0">
-          <strong style="font-family:'Cinzel',serif;">Père Bienvenu DJEA</strong><br>
-          <small class="text-muted">Curé de la paroisse Saint Michel Archange de la BAE</small>
+          <strong style="font-family:'Cinzel',serif; font-size:1.15rem; color:var(--bordeaux);">Père Jean-Baptiste AKÉ</strong><br>
+          <small class="text-muted fw-semibold">Curé de la paroisse Saint Vincent de Paul d'Abobo Doumé</small>
         </p>
       </div>
     </div>

@@ -1,0 +1,8 @@
+/vendor
+node_modules
+.git
+*.zip
+*.sql
+tests
+storage/logs/*.log
+.phpunit.cache

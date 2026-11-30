@@ -8,7 +8,7 @@
 @if($searchable)<form class="mb-3"><div class="input-group"><input name="q" value="{{ request('q') }}" class="form-control" placeholder="Rechercher…"><button class="btn btn-outline-secondary">OK</button></div></form>@endif
 <div class="table-responsive"><table class="table table-striped bg-white align-middle"><thead><tr>@foreach($columns as $l => $c)<th>{{ $l }}</th>@endforeach<th></th></tr></thead><tbody>
 @forelse($items as $item)<tr>
-@foreach($columns as $c)@php $v = $c instanceof \Closure ? $c($item) : data_get($item, $c); if ($v instanceof \Carbon\Carbon) $v = $v->format($v->format('H:i') === '00:00' ? 'd/m/Y' : 'd/m/Y H:i'); @endphp<td>{!! $v !!}</td>@endforeach
+@foreach($columns as $c)@php $v = $c instanceof \Closure ? $c($item) : e(data_get($item, $c)); if ($v instanceof \Carbon\Carbon) $v = $v->format($v->format('H:i') === '00:00' ? 'd/m/Y' : 'd/m/Y H:i'); @endphp<td>{!! $v !!}</td>@endforeach
 <td class="text-end text-nowrap">
 @foreach($controller->linksFor($item) as $l => $u)<a href="{{ $u }}" class="btn btn-sm btn-outline-secondary" @if(str_contains($l,'PDF')) target="_blank" @endif>{{ $l }}</a> @endforeach
 @if($route === 'annonces' && $item->image)<a href="{{ asset('storage/' . $item->image) }}" target="_blank" class="btn btn-sm btn-outline-info" title="Voir l'image"><i class="bi bi-image"></i></a> @endif

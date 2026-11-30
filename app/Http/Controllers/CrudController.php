@@ -42,7 +42,7 @@ abstract class CrudController extends Controller
             $r[] = match ($type) {
                 'date' => 'date', 'datetime' => 'date', 'number' => 'integer|min:0', 'email' => 'email|max:255',
                 'textarea' => 'string|max:5000', 'select' => 'in:'.implode(',', array_keys($options ?? [])),
-                'file' => 'file|max:2048',
+                'file' => 'file|mimes:jpeg,png,jpg,webp,pdf,doc,docx|max:5120',
                 'checkbox' => is_array($options) ? 'array' : 'boolean',
                 default => 'string|max:255',
             };
@@ -60,7 +60,8 @@ abstract class CrudController extends Controller
     {
         $q = ($this->model)::with($this->with);
         if ($r->filled('q') && $this->searchable) {
-            $q->where(fn ($w) => collect($this->searchable)->each(fn ($c) => $w->orWhere($c, 'like', '%'.$r->q.'%')));
+            $term = str_replace(['\\', '%', '_'], ['\\\\', '\\%', '\\_'], mb_substr(trim((string) $r->get('q')), 0, 100));
+            $q->where(fn ($w) => collect($this->searchable)->each(fn ($c) => $w->orWhere($c, 'like', '%'.$term.'%')));
         }
         $items = $q->orderBy($this->order, $this->dir)->paginate(20)->withQueryString();
         return $this->view('crud.index', ['items' => $items, 'columns' => $this->columns(), 'controller' => $this, 'searchable' => (bool) $this->searchable]);

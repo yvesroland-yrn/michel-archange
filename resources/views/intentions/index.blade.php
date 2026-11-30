@@ -1,10 +1,16 @@
 @extends('layouts.paroisse')
 @section('contenu')
 <div class="d-flex justify-content-between align-items-center mb-3">
-    <h1 class="h3 mb-0">{{ $titre }}</h1>
+    <div>
+        <h1 class="h3 mb-1">{{ $titre }}</h1>
+        <p class="text-muted small mb-0">Gestion des intentions de messe au guichet et en ligne (GeniusPay)</p>
+    </div>
     <div class="d-flex gap-2">
+        <a href="{{ route('intentions.en-ligne.create') }}" target="_blank" class="btn btn-outline-info">
+            <i class="bi bi-box-arrow-up-right"></i> Page publique en ligne
+        </a>
         <a href="{{ route($route.'.create') }}" class="btn btn-primary">
-            <i class="bi bi-plus-lg"></i> Ajouter
+            <i class="bi bi-plus-lg"></i> Ajouter (Guichet)
         </a>
         <div class="dropdown">
             <button class="btn btn-outline-warning dropdown-toggle" type="button" data-bs-toggle="dropdown">
@@ -66,6 +72,41 @@
     </div>
 </div>
 
+{{-- Onglets de filtrage par origine --}}
+<div class="card mb-3 border-0 shadow-sm">
+    <div class="card-body p-2 d-flex flex-wrap justify-content-between align-items-center gap-2">
+        <ul class="nav nav-pills">
+            <li class="nav-item">
+                <a class="nav-link {{ ($filtre ?? 'tous') === 'tous' ? 'active' : '' }}" href="{{ route('intentions.index') }}">
+                    <i class="bi bi-list-ul me-1"></i> Toutes les demandes 
+                    <span class="badge {{ ($filtre ?? 'tous') === 'tous' ? 'bg-light text-dark' : 'bg-secondary' }} ms-1">{{ $countTous ?? 0 }}</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link {{ ($filtre ?? '') === 'en_ligne' ? 'active' : '' }}" href="{{ route('intentions.index', ['filtre' => 'en_ligne']) }}">
+                    <i class="bi bi-globe me-1"></i> Faites en ligne 
+                    <span class="badge {{ ($filtre ?? '') === 'en_ligne' ? 'bg-light text-dark' : 'bg-info text-dark' }} ms-1">{{ $countEnLigne ?? 0 }}</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link {{ ($filtre ?? '') === 'en_ligne_paye' ? 'active' : '' }}" href="{{ route('intentions.index', ['filtre' => 'en_ligne_paye']) }}">
+                    <i class="bi bi-check2-circle me-1"></i> En ligne payées (GeniusPay) 
+                    <span class="badge {{ ($filtre ?? '') === 'en_ligne_paye' ? 'bg-light text-dark' : 'bg-success' }} ms-1">{{ $countEnLignePayees ?? 0 }}</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link {{ ($filtre ?? '') === 'guichet' ? 'active' : '' }}" href="{{ route('intentions.index', ['filtre' => 'guichet']) }}">
+                    <i class="bi bi-building me-1"></i> Au guichet 
+                    <span class="badge {{ ($filtre ?? '') === 'guichet' ? 'bg-light text-dark' : 'bg-secondary' }} ms-1">{{ $countGuichet ?? 0 }}</span>
+                </a>
+            </li>
+        </ul>
+        <div class="text-muted small pe-2">
+            <i class="bi bi-info-circle text-primary"></i> Les intentions payées en ligne participent automatiquement aux tirages.
+        </div>
+    </div>
+</div>
+
 @if($searchable)
 <form class="mb-3">
     <div class="input-group">
@@ -90,7 +131,7 @@
                 <tr>
                     @foreach($columns as $c)
                         @php
-                            $v = $c instanceof \Closure ? $c($item) : data_get($item, $c);
+                            $v = $c instanceof \Closure ? $c($item) : e(data_get($item, $c));
                             if ($v instanceof \Carbon\Carbon) {
                                 $v = $v->format($v->format('H:i') === '00:00' ? 'd/m/Y' : 'd/m/Y H:i');
                             }

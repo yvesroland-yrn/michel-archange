@@ -48,8 +48,8 @@
 </head>
 <body>
 <div class="c">
-  <img src="{{ public_path('images/saint.jpg') }}" class="logo" alt="Saint Michel Archange">
-  <strong>PAROISSE SAINT MICHEL ARCHANGE DE LA BAE</strong>
+  <img src="{{ public_path('images/saint-vincent-logo.jpg') }}" class="logo" alt="Saint Vincent de Paul">
+  <strong>PAROISSE SAINT VINCENT DE PAUL D'ABOBO DOUMÉ</strong>
   <h1>CATÃ‰CHISTES/ANIMATEURS PAR SECTION</h1>
 </div>
 

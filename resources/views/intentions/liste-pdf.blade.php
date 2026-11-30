@@ -200,9 +200,9 @@
 <div class="document-container">
   <div class="document-header">
     <div class="logo">
-      <img src="{{ public_path('images/saint.jpg') }}" alt="Saint Michel Archange">
+      <img src="{{ public_path('images/saint-vincent-logo.jpg') }}" alt="Saint Vincent de Paul">
     </div>
-    <p class="parish-name">Paroisse Saint Michel Archange de la BAE</p>
+    <p class="parish-name">PAROISSE SAINT VINCENT DE PAUL D'ABOBO DOUM�</p>
     <h1 class="document-title">Intentions de Messe</h1>
     <p class="week-info">Semaine {{ $numeroSemaine }}</p>
   </div>
@@ -282,7 +282,7 @@
   </div>
   
   <div class="document-footer">
-    <p>Paroisse Saint Michel Archange de la BAE • Semaine {{ $numeroSemaine }}</p>
+    <p>PAROISSE SAINT VINCENT DE PAUL D'ABOBO DOUM� • Semaine {{ $numeroSemaine }}</p>
     <p style="margin-top: 5px; font-size: 9px;">Document généré le {{ now()->format('d/m/Y à H:i') }}</p>
   </div>
 </div>

@@ -13,7 +13,7 @@ class ContactController extends Controller
             'nom' => 'required|string|max:255',
             'telephone' => 'required|string|max:20',
             'sujet' => 'required|string|max:255',
-            'message' => 'required|string',
+            'message' => 'required|string|max:5000',
         ]);
 
         Contact::create($validated);

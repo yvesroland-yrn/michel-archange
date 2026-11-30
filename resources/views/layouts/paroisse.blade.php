@@ -1,11 +1,12 @@
 <!doctype html>
 <html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="icon" href="{{ asset('images/saint.jpg') }}" type="image/jpeg">
+<link rel="icon" href="{{ asset('images/saint-vincent-logo.jpg') }}" type="image/jpeg">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
 <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
 <link href="{{ asset('css/paroisse.css') }}" rel="stylesheet">
-<title>@yield('titre', 'Paroisse Saint Michel Archange')</title></head>
+<title>@yield('titre', 'Paroisse Saint Vincent de Paul - Abobo Doumé')</title></head>
 <body>
 @php
   $user = auth()->user(); $role = $user->role;
@@ -16,8 +17,8 @@
 @endphp
 <div class="side-overlay" id="ov" onclick="toggleSide()"></div>
 <aside class="sidebar" id="side">
-  <a class="brand" href="{{ route('dashboard') }}"><img src="{{ asset('images/michel.jfif') }}" alt="">
-    <div><div class="brand-title">Saint Michel<br>Archange</div><small>Paroisse de la BAE</small></div></a>
+  <a class="brand" href="{{ route('dashboard') }}"><img src="{{ asset('images/saint-vincent-logo.jpg') }}" alt="Saint Vincent de Paul">
+    <div><div class="brand-title">Saint Vincent<br>de Paul</div><small>Abobo Doumé</small></div></a>
   <nav class="side-nav">
     <div class="side-label">Principal</div>
     <a class="side-link {{ $a('dashboard') }}" href="{{ route('dashboard') }}"><i class="bi bi-speedometer2"></i>Tableau de bord</a>
@@ -78,7 +79,15 @@
     <a class="side-link {{ $a('evenements.*') }}" href="{{ route('evenements.index') }}"><i class="bi bi-calendar-event-fill"></i>Messes & calendrier</a>
     @endif
     @if($can('intentions'))
-    <a class="side-link {{ $a('intentions.*') }}" href="{{ route('intentions.index') }}"><i class="bi bi-envelope-heart-fill"></i>Intentions de messe</a>
+    @php
+      $onlinePendingCount = \App\Models\Intention::where('origine', 'en_ligne')->where('paiement_statut', 'paye')->where('statut', 'en_attente')->count();
+    @endphp
+    <a class="side-link d-flex justify-content-between align-items-center {{ $a('intentions.*') }}" href="{{ route('intentions.index') }}">
+      <span><i class="bi bi-envelope-heart-fill"></i>Intentions de messe</span>
+      @if($onlinePendingCount > 0)
+        <span class="badge bg-success rounded-pill" title="{{ $onlinePendingCount }} intention(s) en ligne reçue(s)">{{ $onlinePendingCount }}</span>
+      @endif
+    </a>
     @endif
     @if($can('annonces'))
     <a class="side-link {{ $a('annonces.*') }}" href="{{ route('annonces.index') }}"><i class="bi bi-megaphone-fill"></i>Annonces</a>

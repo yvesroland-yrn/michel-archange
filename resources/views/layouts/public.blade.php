@@ -3,34 +3,40 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>@yield('titre', 'Paroisse Saint Michel Archange de la BAE')</title>
-<meta name="description" content="Site de la paroisse Saint Michel Archange de la BAE : horaires des messes, annonces, rendez-vous et contact.">
-<link rel="icon" href="{{ asset('images/saint.jpg') }}" type="image/jpeg">
+<title>@yield('titre', 'Paroisse Saint Vincent de Paul d\'Abobo Doumé')</title>
+<meta name="description" content="Site officiel de la paroisse Saint Vincent de Paul d'Abobo Doumé (Archidiocèse d'Abidjan) : horaires des messes, offrandes de messe en ligne, annonces et vie communautaire.">
+<link rel="icon" href="{{ asset('images/saint-vincent-logo.jpg') }}" type="image/jpeg">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
 <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
 
 <style>
   :root{
-    --nuit:        #0B1B3A;
-    --nuit-deep:   #07122B;
-    --archange:    #2748B8;
-    --or:          #D4A937;
-    --or-clair:    #F2D98A;
-    --ivoire:      #FAF7F0;
+    --bordeaux:    #7A1515;
+    --bordeaux-deep:#420A0A;
+    --bordeaux-clair:#9E2424;
+    --nuit:        #420A0A;
+    --nuit-deep:   #250505;
+    --archange:    #7A1515;
+    --or:          #C59B27;
+    --or-clair:    #E8C564;
+    --ivoire:      #FBF9F4;
     --carte:       #FFFFFF;
-    --encre:       #1B2233;
-    --brume:       #6B7590;
-    --parchemin:   #E6E1D3;
-    --flamme:      #C8322B;
-    --emeraude:    #1F8A70;
+    --encre:       #1D1714;
+    --brume:       #6B6158;
+    --parchemin:   #EAE2D2;
+    --bois:        #523626;
+    --flamme:      #9E2424;
+    --emeraude:    #1F8A55;
 
-    --grad-ciel: linear-gradient(135deg, #07122B 0%, #0B1B3A 40%, #2748B8 100%);
-    --grad-or:   linear-gradient(135deg, #B8891F 0%, #F2D98A 50%, #D4A937 100%);
-    --ombre:     0 10px 30px -12px rgba(11, 27, 58, .25);
+    --grad-ciel: linear-gradient(135deg, #250505 0%, #4D0C0C 45%, #7A1515 100%);
+    --grad-or:   linear-gradient(135deg, #9C7516 0%, #E8C564 50%, #C59B27 100%);
+    --grad-vincent: linear-gradient(135deg, #420A0A 0%, #7A1515 50%, #9E2424 100%);
+    --ombre:     0 10px 30px -12px rgba(66, 10, 10, .28);
   }
   html{scroll-behavior:smooth;scroll-padding-top:76px}
   body{font-family:'Inter',system-ui,sans-serif;color:var(--encre);background:var(--ivoire);line-height:1.65}
@@ -564,8 +570,138 @@
   .whatsapp-cta i{ font-size: 16px; }
 
   /* Bouton retour en haut */
-  .to-top{position:fixed;right:1rem;bottom:1rem;width:44px;height:44px;border-radius:50%;background:var(--or);color:var(--nuit);display:grid;place-items:center;text-decoration:none;box-shadow:var(--ombre);opacity:0;pointer-events:none;transition:opacity .2s}
+  .to-top{position:fixed;left:1.5rem;bottom:1.5rem;width:44px;height:44px;border-radius:50%;background:var(--or);color:var(--nuit);display:grid;place-items:center;text-decoration:none;box-shadow:var(--ombre);opacity:0;pointer-events:none;transition:opacity .2s;z-index:999}
   .to-top.show{opacity:1;pointer-events:auto}
+
+  /* ---------- Bouton Flottant Intention de Messe (FAB) ---------- */
+  .fab-intention-container {
+    position: fixed;
+    bottom: 28px;
+    right: 28px;
+    z-index: 1040;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .fab-intention-trigger {
+    border: none;
+    background: transparent;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    text-decoration: none;
+    position: relative;
+    transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  .fab-btn-circle {
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #0B1B3A 0%, #1e3a8a 60%, #2748B8 100%);
+    border: 3px solid #D4A937;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 28px;
+    box-shadow: 0 10px 25px rgba(11, 27, 58, 0.4), 0 0 0 2px rgba(212, 169, 55, 0.35);
+    position: relative;
+    z-index: 2;
+    transition: all 0.3s ease;
+  }
+  .fab-intention-trigger:hover .fab-btn-circle {
+    transform: scale(1.08) rotate(5deg);
+    background: linear-gradient(135deg, #B8891F 0%, #F2D98A 50%, #D4A937 100%);
+    color: #07122B;
+    box-shadow: 0 14px 35px rgba(212, 169, 55, 0.6), 0 0 0 4px rgba(212, 169, 55, 0.4);
+  }
+  .fab-icon {
+    width: 32px;
+    height: 32px;
+    filter: drop-shadow(0 2px 4px rgba(0,0,0,0.3));
+    transition: transform 0.3s ease;
+  }
+  .fab-intention-trigger:hover .fab-icon {
+    transform: scale(1.12);
+  }
+
+  /* Ondes de pulsation circulaire */
+  .fab-pulse-ring, .fab-pulse-ring-2 {
+    position: absolute;
+    top: 50%;
+    right: 0;
+    transform: translate(0, -50%);
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    border: 2px solid #D4A937;
+    pointer-events: none;
+    animation: fab-ripple 2.4s infinite cubic-bezier(0.2, 0.6, 0.35, 1);
+  }
+  .fab-pulse-ring-2 {
+    animation-delay: 1.2s;
+  }
+  @keyframes fab-ripple {
+    0% { transform: scale(1); opacity: 0.9; }
+    100% { transform: scale(1.75); opacity: 0; }
+  }
+
+  /* Étiquette latérale */
+  .fab-pill-label {
+    background: linear-gradient(135deg, #0B1B3A 0%, #07122B 100%);
+    color: #FAF7F0;
+    border: 1.5px solid #D4A937;
+    padding: 8px 16px 8px 18px;
+    border-radius: 999px;
+    box-shadow: 0 8px 24px rgba(11, 27, 58, 0.35);
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    order: -1;
+    transition: all 0.3s ease;
+  }
+  .fab-pill-title {
+    font-family: 'Cinzel', serif;
+    font-weight: 700;
+    font-size: 0.92rem;
+    letter-spacing: 0.5px;
+    color: #fff;
+  }
+  .fab-pill-badge {
+    background: linear-gradient(135deg, #D4A937 0%, #F2D98A 100%);
+    color: #0B1B3A;
+    font-size: 0.72rem;
+    font-weight: 800;
+    padding: 2px 8px;
+    border-radius: 999px;
+    text-transform: uppercase;
+  }
+  .fab-intention-trigger:hover .fab-pill-label {
+    transform: translateX(-4px);
+    border-color: #F2D98A;
+    box-shadow: 0 10px 28px rgba(212, 169, 55, 0.4);
+  }
+
+  /* Responsive Mobile */
+  @media (max-width: 991.98px) {
+    .fab-intention-container {
+      bottom: 92px;
+      right: 18px;
+    }
+    .fab-btn-circle {
+      width: 58px;
+      height: 58px;
+    }
+    .fab-pulse-ring, .fab-pulse-ring-2 {
+      width: 58px;
+      height: 58px;
+    }
+    .fab-pill-label {
+      display: none !important;
+    }
+  }
 
   @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.to-top{transition:none}}
 </style>
@@ -576,10 +712,10 @@
 <nav class="navbar navbar-expand-lg navbar-light site-nav sticky-top">
   <div class="container" style="max-width:1100px">
     <a class="navbar-brand d-flex align-items-center gap-2" href="{{ route('home') }}">
-      <img src="{{ asset('images/michel.jfif') }}" alt="Saint Michel Archange" class="brand-logo">
+      <img src="{{ asset('images/saint-vincent-logo.jpg') }}" alt="Saint Vincent de Paul" class="brand-logo">
       <span class="brand-name">
-        SAINT MICHEL ARCHANGE
-        <small>Paroisse de la BAE</small>
+        SAINT VINCENT DE PAUL
+        <small>D'ABOBO DOUMÉ</small>
       </span>
     </a>
 
@@ -599,8 +735,6 @@
         <a href="{{ route('login') }}" class="btn btn-nav btn-nav-gold">
           <i class="bi bi-person-fill me-1"></i>Espace de gestion
         </a>
-        {{-- Optionnel : second bouton rouge comme "Contribuer" sur la capture --}}
-        {{-- <a href="#" class="btn btn-nav btn-nav-red"><i class="bi bi-heart-fill me-1"></i>Faire un don</a> --}}
       </div>
     </div>
   </div>
@@ -644,7 +778,7 @@
           <button type="button">S'ABONNER</button>
         </div>
         <div class="mt-3">
-          <small class="text-muted">Diocèse de la BAE</small>
+          <small class="text-muted">Archidiocèse d'Abidjan • Abobo-Doumé</small>
         </div>
       </div>
 
@@ -653,6 +787,7 @@
         <h4>Liens utiles</h4>
         <ul>
           <li><a href="{{ route('home') }}">Accueil</a></li>
+          <li><a href="{{ route('intentions.en-ligne.create') }}"><i class="bi bi-heart-fill text-warning me-1"></i>Intention de messe en ligne</a></li>
           <li><a href="{{ route('apropos') }}">À propos</a></li>
           <li><a href="{{ route('annonces') }}">Annonces</a></li>
           <li><a href="{{ route('contact') }}">Contact</a></li>
@@ -664,11 +799,11 @@
       <div class="col-lg-3 footer-section">
         <h4>Informations</h4>
         <ul>
-          <li><a href="#">Horaires des messes</a></li>
-          <li><a href="#">Sacraments</a></li>
-          <li><a href="#">Catéchèse</a></li>
-          <li><a href="#">Mouvements</a></li>
-          <li><a href="#">CEB</a></li>
+          <li><a href="{{ route('home') }}#accueil">Horaires des messes</a></li>
+          <li><a href="{{ route('apropos') }}#clerge">Notre clergé</a></li>
+          <li><a href="{{ route('apropos') }}#mouvements">Mouvements & Chorales</a></li>
+          <li><a href="{{ route('contact') }}">Accueil paroissial</a></li>
+          <li><a href="{{ route('intentions.en-ligne.create') }}">Offrandes en ligne</a></li>
         </ul>
       </div>
 
@@ -676,11 +811,11 @@
       <div class="col-lg-3 footer-section">
         <h4>Contact</h4>
         <ul>
-          <li><i class="bi bi-geo-alt me-2"></i>Paroisse Saint Michel Archange</li>
-          <li><i class="bi bi-geo-alt me-2"></i>BAE, Abidjan</li>
-          <li><i class="bi bi-telephone me-2"></i>+225 00 00 00 00 00</li>
-          <li><i class="bi bi-envelope me-2"></i>contact@paroisse-bae.ci</li>
-          <li><i class="bi bi-clock me-2"></i>Lun-Ven: 09h00-17h00</li>
+          <li><i class="bi bi-geo-alt me-2"></i>Paroisse Saint Vincent de Paul</li>
+          <li><i class="bi bi-geo-alt me-2"></i>Abobo-Doumé, Abidjan (Côte d'Ivoire)</li>
+          <li><i class="bi bi-telephone me-2"></i>+225 25 20 00 00 00</li>
+          <li><i class="bi bi-envelope me-2"></i>contact@saintvincent-abobodoume.ci</li>
+          <li><i class="bi bi-clock me-2"></i>Mar-Ven: 08h30-18h00 | Sam: 08h30-12h00</li>
         </ul>
       </div>
     </div>
@@ -689,7 +824,7 @@
     <div class="footer-bottom">
       <div class="row align-items-center">
         <div class="col-md-6">
-          <p class="mb-1">© {{ now()->year }} Paroisse Saint Michel Archange de la BAE. Tous droits réservés.</p>
+          <p class="mb-1">© {{ now()->year }} Paroisse Saint Vincent de Paul d'Abobo Doumé. Tous droits réservés.</p>
           <div class="developer-credit">
             <span>Développé par</span>
             <a href="https://wa.me/2250715085142" target="_blank" rel="noopener noreferrer" aria-label="Contacter le développeur sur WhatsApp" class="author-logo-wrap">
@@ -705,28 +840,170 @@
 
 <a href="#accueil" class="to-top" id="toTop" aria-label="Retour en haut"><i class="bi bi-chevron-up"></i></a>
 
-{{-- ================= BARRE DE NAVIGATION MOBILE ================= --}}
-<div class="mobile-nav-dock d-lg-none">
-  <a href="{{ route('home') }}" class="mobile-nav-item {{ request()->routeIs('home') ? 'active' : '' }}">
-    <i class="bi bi-house-fill"></i>
-    <span>Accueil</span>
-  </a>
-  <a href="{{ route('apropos') }}" class="mobile-nav-item {{ request()->routeIs('apropos') ? 'active' : '' }}">
-    <i class="bi bi-info-circle-fill"></i>
-    <span>À propos</span>
-  </a>
-  <a href="{{ route('annonces') }}" class="mobile-nav-item {{ request()->routeIs('annonces') ? 'active' : '' }}">
-    <i class="bi bi-megaphone-fill"></i>
-    <span>Annonces</span>
-  </a>
-  <a href="{{ route('contact') }}" class="mobile-nav-item {{ request()->routeIs('contact') ? 'active' : '' }}">
-    <i class="bi bi-envelope-fill"></i>
-    <span>Contact</span>
-  </a>
-  <a href="{{ route('login') }}" class="mobile-nav-item">
-    <i class="bi bi-person-fill"></i>
-    <span>Connexion</span>
-  </a>
+{{-- ================= BOUTON FLOTTANT INTENTION DE MESSE ================= --}}
+<div class="fab-intention-container" id="fabIntentionContainer">
+  <button type="button" class="fab-intention-trigger" data-bs-toggle="modal" data-bs-target="#modalIntentionFlottante" title="Faire une intention de messe en ligne">
+    <span class="fab-pulse-ring"></span>
+    <span class="fab-pulse-ring-2"></span>
+    <span class="fab-btn-circle" aria-label="Faire une intention de messe">
+      <svg class="fab-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M12 2C12.5 3.5 13.5 4.5 13.5 6C13.5 7.1 12.6 8 11.5 8C10.4 8 9.5 7.1 9.5 6C9.5 4.5 10.5 3.5 11 2" fill="#F59E0B" stroke="#D97706" stroke-width="1.2"/>
+        <rect x="7" y="8" width="10" height="13" rx="2.5" fill="#FAF7F0" stroke="#0B1B3A" stroke-width="1.8"/>
+        <line x1="12" y1="8" x2="12" y2="21" stroke="#D4A937" stroke-width="1.6"/>
+        <line x1="9.5" y1="12" x2="14.5" y2="12" stroke="#D4A937" stroke-width="1.6"/>
+      </svg>
+    </span>
+    <span class="fab-pill-label">
+      <span class="fab-pill-title">Intention de messe</span>
+      <span class="fab-pill-badge">En ligne</span>
+    </span>
+  </button>
+</div>
+
+{{-- ================= MODAL FORMULAIRE INTENTION DE MESSE ================= --}}
+<div class="modal fade" id="modalIntentionFlottante" tabindex="-1" aria-labelledby="modalIntentionLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered modal-lg modal-dialog-scrollable">
+    <div class="modal-content border-0 rounded-4 shadow-lg overflow-hidden">
+      <div class="modal-header text-white" style="background: var(--grad-ciel); border-bottom: 2px solid var(--or);">
+        <div class="d-flex align-items-center gap-2">
+          <img src="{{ asset('images/saint-vincent-logo.jpg') }}" alt="Saint Vincent de Paul" style="width: 42px; height: 42px; border-radius: 50%; border: 2px solid var(--or); object-fit: cover;">
+          <div>
+            <h5 class="modal-title fw-bold mb-0" id="modalIntentionLabel" style="font-family:'Cinzel',serif">Demande d'Intention de Messe</h5>
+            <small class="text-white-50">Paroisse Saint Vincent de Paul d'Abobo Doumé</small>
+          </div>
+        </div>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Fermer"></button>
+      </div>
+
+      <div class="modal-body p-4 bg-light">
+        @if(session('error'))
+          <div class="alert alert-danger d-flex align-items-center mb-3 py-2 px-3">
+            <i class="bi bi-exclamation-triangle-fill fs-5 me-2"></i>
+            <div>{{ session('error') }}</div>
+          </div>
+        @endif
+
+        @if($errors->any())
+          <div class="alert alert-danger py-2 px-3 mb-3">
+            <ul class="mb-0 ps-3 small">
+              @foreach($errors->all() as $err)
+                <li>{{ $err }}</li>
+              @endforeach
+            </ul>
+          </div>
+        @endif
+
+        <form method="POST" action="{{ route('intentions.en-ligne.store') }}" id="formModalIntention">
+          @csrf
+
+          <div class="bg-white p-3 rounded-3 shadow-sm mb-3 border">
+            <h6 class="fw-bold text-dark mb-3 border-bottom pb-2">
+              <i class="bi bi-person-fill text-warning me-1"></i> 1. Vos Coordonnées
+            </h6>
+            <div class="row g-2">
+              <div class="col-md-6">
+                <label class="form-label small fw-semibold">Nom et prénom(s) du demandeur <span class="text-danger">*</span></label>
+                <input type="text" name="demandeur" class="form-control" value="{{ old('demandeur') }}" placeholder="Votre nom complet" required>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label small fw-semibold">Numéro de téléphone <span class="text-danger">*</span></label>
+                <input type="tel" name="telephone" class="form-control" value="{{ old('telephone') }}" placeholder="Ex: 07 00 00 00 00" required>
+              </div>
+              <div class="col-12">
+                <label class="form-label small fw-semibold">Adresse email (pour le reçu)</label>
+                <input type="email" name="email" class="form-control" value="{{ old('email') }}" placeholder="nom@exemple.ci">
+              </div>
+            </div>
+          </div>
+
+          <div class="bg-white p-3 rounded-3 shadow-sm mb-3 border">
+            <h6 class="fw-bold text-dark mb-3 border-bottom pb-2">
+              <i class="bi bi-heart-pulse-fill text-danger me-1"></i> 2. Intention de prière
+            </h6>
+            <div class="mb-3">
+              <label class="form-label small fw-semibold d-block">Type d'intention <span class="text-danger">*</span></label>
+              <div class="row g-2">
+                <div class="col-4">
+                  <input type="radio" class="btn-check" name="type" id="m_type_grace" value="action_grace" {{ old('type', 'action_grace') === 'action_grace' ? 'checked' : '' }} required>
+                  <label class="btn btn-outline-warning w-100 text-dark fw-bold btn-sm py-2 text-nowrap" for="m_type_grace">
+                    <i class="fa-solid fa-hands-praying text-primary me-1"></i> Action de grâce
+                  </label>
+                </div>
+                <div class="col-4">
+                  <input type="radio" class="btn-check" name="type" id="m_type_repos" value="repos_eternel" {{ old('type') === 'repos_eternel' ? 'checked' : '' }}>
+                  <label class="btn btn-outline-warning w-100 text-dark fw-bold btn-sm py-2 text-nowrap" for="m_type_repos">
+                    <i class="fa-solid fa-cross text-secondary me-1"></i> Repos éternel
+                  </label>
+                </div>
+                <div class="col-4">
+                  <input type="radio" class="btn-check" name="type" id="m_type_autre" value="autre" {{ old('type') === 'autre' ? 'checked' : '' }}>
+                  <label class="btn btn-outline-warning w-100 text-dark fw-bold btn-sm py-2 text-nowrap" for="m_type_autre">
+                    <i class="fa-solid fa-dove text-info me-1"></i> Autre
+                  </label>
+                </div>
+              </div>
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label small fw-semibold">Texte de l'intention <span class="text-danger">*</span></label>
+              <textarea name="intention" rows="2" class="form-control" placeholder="Précisez votre intention confiée à la messe..." required>{{ old('intention') }}</textarea>
+            </div>
+
+            <div class="row g-2">
+              <div class="col-md-6">
+                <label class="form-label small fw-semibold">Date souhaitée <span class="text-danger">*</span></label>
+                <input type="date" name="date_messe" class="form-control" value="{{ old('date_messe', date('Y-m-d', strtotime('+1 day'))) }}" min="{{ date('Y-m-d') }}" required>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label small fw-semibold">Créneau de messe</label>
+                <select name="jour_messe_detaille" class="form-select">
+                  <option value="">Sélection automatique par tirage</option>
+                  @foreach(\App\Models\Intention::JOURS_MESSE_DETAILLES as $k => $lbl)
+                    <option value="{{ $k }}" {{ old('jour_messe_detaille') === $k ? 'selected' : '' }}>{{ $lbl }}</option>
+                  @endforeach
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <div class="bg-white p-3 rounded-3 shadow-sm mb-3 border">
+            <h6 class="fw-bold text-dark mb-2 border-bottom pb-2">
+              <i class="bi bi-cash-coin text-success me-1"></i> 3. Offrande de messe
+            </h6>
+            <div class="d-flex flex-wrap gap-2 mb-2">
+              <button type="button" class="btn btn-outline-secondary btn-sm modal-offrande-btn active" data-amount="3000">3 000 FCFA</button>
+              <button type="button" class="btn btn-outline-secondary btn-sm modal-offrande-btn" data-amount="6000">6 000 FCFA</button>
+              <button type="button" class="btn btn-outline-secondary btn-sm modal-offrande-btn" data-amount="9000">9 000 FCFA</button>
+              <button type="button" class="btn btn-outline-secondary btn-sm modal-offrande-btn" data-amount="12000">12 000 FCFA</button>
+              <button type="button" class="btn btn-outline-secondary btn-sm modal-offrande-btn" data-amount="15000">15 000 FCFA</button>
+            </div>
+            <div class="input-group">
+              <input type="number" name="offrande" id="modalOffrandeInput" class="form-control fw-bold text-primary" value="3000" min="3000" step="500" required>
+              <span class="input-group-text fw-bold">FCFA</span>
+            </div>
+          </div>
+
+          <div class="alert alert-info py-2 px-3 small d-flex align-items-center gap-2 mb-3">
+            <i class="bi bi-shield-lock-fill fs-5 text-primary"></i>
+            <div>Paiement 100% sécurisé via <strong>GeniusPay</strong> (Wave, Orange, MTN, Moov, Carte). Reçu officiel délivré dès validation.</div>
+          </div>
+
+          <div class="d-grid gap-2">
+            <button type="submit" class="btn btn-gold btn-lg fw-bold py-2 shadow" id="btnSubmitModal">
+              <i class="bi bi-lock-fill me-1"></i> Valider et Payer avec GeniusPay (<span id="modalMontantTxt">3 000</span> FCFA)
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <div class="modal-footer bg-white d-flex justify-content-between py-2">
+        <a href="{{ route('intentions.en-ligne.create') }}" class="small text-muted text-decoration-none">
+          <i class="bi bi-arrows-fullscreen me-1"></i> Ouvrir en page complète
+        </a>
+        <button type="button" class="btn btn-sm btn-outline-secondary" data-bs-dismiss="modal">Fermer</button>
+      </div>
+    </div>
+  </div>
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
@@ -753,6 +1030,78 @@
         if (m.classList.contains('show')) bootstrap.Collapse.getOrCreateInstance(m).hide();
       });
     });
+
+    // Gestion du bouton flottant et du modal intention de messe
+    var fabTrigger = document.querySelector('.fab-intention-trigger');
+    if (fabTrigger && window.location.pathname.indexOf('intentions-en-ligne') !== -1) {
+      fabTrigger.removeAttribute('data-bs-toggle');
+      fabTrigger.removeAttribute('data-bs-target');
+      fabTrigger.addEventListener('click', function(e){
+        e.preventDefault();
+        var targetForm = document.getElementById('formIntention');
+        if (targetForm) {
+          targetForm.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+    }
+
+    // Gestion des boutons de montant de l'offrande dans le modal
+    var modalOffrandeInput = document.getElementById('modalOffrandeInput');
+    var modalOffrandeBtns = document.querySelectorAll('.modal-offrande-btn');
+    var modalMontantTxt = document.getElementById('modalMontantTxt');
+
+    function updateModalMontant(val) {
+      var n = parseInt(val, 10);
+      if (modalMontantTxt) {
+        modalMontantTxt.textContent = isNaN(n) ? '0' : n.toLocaleString('fr-FR');
+      }
+    }
+
+    if (modalOffrandeInput && modalOffrandeBtns.length) {
+      modalOffrandeBtns.forEach(function(btn){
+        btn.addEventListener('click', function(){
+          modalOffrandeBtns.forEach(function(b){ b.classList.remove('active', 'btn-secondary'); b.classList.add('btn-outline-secondary'); });
+          this.classList.remove('btn-outline-secondary');
+          this.classList.add('active', 'btn-secondary');
+          var amt = this.getAttribute('data-amount');
+          modalOffrandeInput.value = amt;
+          updateModalMontant(amt);
+        });
+      });
+
+      modalOffrandeInput.addEventListener('input', function(){
+        var current = this.value;
+        updateModalMontant(current);
+        modalOffrandeBtns.forEach(function(b){
+          if (b.getAttribute('data-amount') === current) {
+            b.classList.remove('btn-outline-secondary');
+            b.classList.add('active', 'btn-secondary');
+          } else {
+            b.classList.remove('active', 'btn-secondary');
+            b.classList.add('btn-outline-secondary');
+          }
+        });
+      });
+
+      updateModalMontant(modalOffrandeInput.value);
+    }
+
+    var formModal = document.getElementById('formModalIntention');
+    var btnSubmitModal = document.getElementById('btnSubmitModal');
+    if (formModal && btnSubmitModal) {
+      formModal.addEventListener('submit', function(){
+        btnSubmitModal.disabled = true;
+        btnSubmitModal.innerHTML = '<span class="spinner-border spinner-border-sm me-2" role="status"></span> Redirection vers GeniusPay...';
+      });
+    }
+
+    @if(session('error') || $errors->any())
+      var modalEl = document.getElementById('modalIntentionFlottante');
+      if (modalEl && window.location.pathname.indexOf('intentions-en-ligne') === -1) {
+        var myModal = new bootstrap.Modal(modalEl);
+        myModal.show();
+      }
+    @endif
   })();
 </script>
 </body>

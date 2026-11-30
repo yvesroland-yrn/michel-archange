@@ -1,123 +1,188 @@
 @extends('layouts.public')
-@section('titre', 'Accueil - Paroisse Saint Michel Archange de la BAE')
+@section('titre', 'Accueil — Paroisse Saint Vincent de Paul d\'Abobo Doumé')
 @section('content')
 <style>
   #apropos{background:var(--ivoire)}
   #annonces{background:var(--ivoire)}
 
+  .hero-split{
+    position:relative;
+    display:flex;
+    min-height:620px;
+    max-height:760px;
+    background:var(--nuit-deep);
+    overflow:hidden;
+  }
 
-      .hero-split{
-      position:relative;
-      display:flex;
-      min-height:600px;
-      max-height:750px;
-      background:var(--nuit-deep);
-      overflow:hidden;
-    }
+  /* Volet gauche : dégradé bordeaux profond */
+  .hero-left{
+    position:relative;
+    z-index:2;
+    flex:0 0 54%;
+    display:flex;
+    align-items:center;
+    justify-content: center;
+    background:var(--grad-ciel);
+    padding:3.5rem 2.5rem 3.5rem clamp(1.5rem,6vw,5.5rem);
+  }
+  .hero-content{ max-width:500px; color:#fff; text-align: center; }
 
-    /* Volet gauche : dégradé bleu nuit */
-    .hero-left{
-      position:relative;
-      z-index:2;
-      flex:0 0 55%;
-      display:flex;
-      align-items:center;
-      justify-content: center;
-      background:var(--grad-ciel);
-      padding:3rem 2.5rem 3rem clamp(1.5rem,6vw,6rem);
-    }
-    .hero-content{ max-width:480px; color:#fff; text-align: center; }
+  .hero-split .crest{
+    width:72px; height:72px; object-fit:cover;
+    border-radius:50%;
+    border:3px solid var(--or);
+    box-shadow:0 0 0 5px rgba(197,155,39,.25), 0 8px 20px rgba(0,0,0,.5);
+    margin-bottom:1.2rem;
+  }
 
-    .hero-split .crest{
-      width:64px; height:64px; object-fit:cover;
-      border-radius:50%;
-      border:2px solid var(--or);
-      margin-bottom:1rem;
-    }
+  .hero-badge{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    padding:6px 16px;
+    border-radius:50px;
+    background:rgba(197,155,39,.18);
+    border:1px solid rgba(232,197,100,.4);
+    color:var(--or-clair);
+    font-size:.78rem;
+    font-weight:700;
+    letter-spacing:1.8px;
+    text-transform:uppercase;
+    margin-bottom:1rem;
+  }
 
-    .hero-split h1{
-      font-family:'Cinzel',serif;
-      font-weight:900;
-      font-size:clamp(1.8rem,3.8vw,3rem);
-      line-height:1.1;
-      margin:0;
-      color:#fff;
-    }
+  .hero-split h1{
+    font-family:'Cinzel',serif;
+    font-weight:900;
+    font-size:clamp(1.9rem,3.6vw,2.9rem);
+    line-height:1.15;
+    margin:0;
+    color:#fff;
+    text-shadow:0 4px 16px rgba(0,0,0,.4);
+  }
 
-    .hero-split .sub{
-      margin:.3rem 0 0;
-      font-weight:700;
-      font-size:1rem;
-      color:var(--or-clair);
-    }
+  .hero-split .sub{
+    margin:.5rem 0 0;
+    font-weight:700;
+    font-size:1.02rem;
+    letter-spacing:1px;
+    color:var(--or-clair);
+    text-transform:uppercase;
+  }
 
-    .hero-line{
-      display:block;
-      width:40px; height:3px;
-      background:var(--or);
-      margin:.8rem 0 1rem;
-      border-radius:2px;
-    }
+  .hero-line{
+    display:block;
+    width:50px; height:3px;
+    background:linear-gradient(90deg,transparent,var(--or),transparent);
+    margin:1rem auto 1.2rem;
+    border-radius:2px;
+  }
 
-    .hero-split .verse{
-      font-size:.9rem;
-      line-height:1.7;
-      color:rgba(255,255,255,.9);
-      margin-bottom:1.4rem;
-    }
-    .hero-split .verse b{ display:block; color:var(--or); margin-top:.3rem; }
+  .hero-split .verse{
+    font-size:.95rem;
+    line-height:1.75;
+    color:rgba(255,255,255,.92);
+    margin-bottom:1.5rem;
+  }
+  .hero-split .verse b{ display:block; color:var(--or-clair); margin-top:.4rem; font-weight:600; }
 
-    .hero-actions{ display:flex; flex-wrap:wrap; gap:.65rem; }
+  .hero-actions{ display:flex; flex-wrap:wrap; gap:.8rem; justify-content:center; }
 
-    /* Volet droit : image */
-    .hero-right{
-      position:absolute;
-      inset:0 0 0 45%;
-      z-index:1;
-      background-size:cover;
-      background-position:center center;
-    }
+  /* Volet droit : image */
+  .hero-right{
+    position:absolute;
+    inset:0 0 0 46%;
+    z-index:1;
+    background-size:cover;
+    background-position:center center;
+  }
 
-    /* Coupe diagonale : le bleu nuit « mord » sur l'image */
-    .hero-left::after{
-      content:"";
-      position:absolute;
-      top:0; right:-1px; bottom:0;
-      width:70px;
-      background:var(--archange);
-      clip-path:polygon(0 0,100% 0,100% 100%,60% 100%);
-      opacity:.9;
-    }
+  /* Coupe biseautée */
+  .hero-left::after{
+    content:"";
+    position:absolute;
+    top:0; right:-1px; bottom:0;
+    width:80px;
+    background:var(--bordeaux);
+    clip-path:polygon(0 0,100% 0,100% 100%,40% 100%);
+    opacity:.92;
+  }
 
-    /* Mobile : image en haut, texte dessous */
-    @media (max-width:991px){
-      .hero-split{ flex-direction:column-reverse; min-height:auto; max-height:none; }
-      .hero-left{ flex:none; padding:2rem 1.5rem; }
-      .hero-left::after{ display:none; }
-      .hero-right{ position:relative; inset:auto; height:220px; }
-      .hero-content{ max-width:100%; }
-    }
+  /* Showcase des 3 images */
+  .parish-gallery-strip{
+    margin-top:-35px;
+    position:relative;
+    z-index:10;
+  }
+  .photo-card{
+    background:#fff;
+    border-radius:16px;
+    overflow:hidden;
+    box-shadow:0 12px 32px rgba(66,10,10,.14);
+    border:2px solid rgba(197,155,39,.25);
+    transition:transform .3s ease, box-shadow .3s ease;
+  }
+  .photo-card:hover{
+    transform:translateY(-6px);
+    box-shadow:0 18px 40px rgba(66,10,10,.22);
+    border-color:var(--or);
+  }
+  .photo-card img{
+    width:100%;
+    height:210px;
+    object-fit:cover;
+    transition:transform .5s ease;
+  }
+  .photo-card:hover img{
+    transform:scale(1.05);
+  }
+  .photo-card .card-caption{
+    padding:14px 18px;
+    background:#fff;
+  }
+  .photo-card .card-caption h4{
+    font-family:'Cinzel',serif;
+    font-size:1rem;
+    font-weight:700;
+    color:var(--nuit);
+    margin:0 0 4px;
+  }
+  .photo-card .card-caption p{
+    font-size:.8rem;
+    color:var(--brume);
+    margin:0;
+  }
 
-    /* Section Mot du curé */
-    .ap-section{ padding: 4rem 0; }
-    .ap-cure-photo{ text-align: center; }
-    .ap-cure-photo img{
-      width: 250px;
-      height: 300px;
-      object-fit: cover;
-      border-radius: 1rem;
-      border: 3px solid var(--or);
-      box-shadow: 0 10px 30px rgba(212,169,55,.3);
-    }
-    .ap-title{
-      font-family: 'Cinzel', serif;
-      font-size: 2rem;
-      color: var(--nuit);
-      margin-bottom: 1.5rem;
-    }
-    .ap-title i{ color: var(--or); margin-right: .5rem; }
-    .ap-quote{
-      font-size: 1.1rem;
+  /* Mobile */
+  @media (max-width:991px){
+    .hero-split{ flex-direction:column-reverse; min-height:auto; max-height:none; }
+    .hero-left{ flex:none; padding:2.5rem 1.5rem; }
+    .hero-left::after{ display:none; }
+    .hero-right{ position:relative; inset:auto; height:240px; }
+    .hero-content{ max-width:100%; }
+    .parish-gallery-strip{ margin-top:20px; }
+  }
+
+  /* Section Mot du curé */
+  .ap-section{ padding: 4rem 0; }
+  .ap-cure-photo{ text-align: center; }
+  .ap-cure-photo img{
+    width: 250px;
+    height: 300px;
+    object-fit: cover;
+    border-radius: 1rem;
+    border: 3px solid var(--or);
+    box-shadow: 0 10px 30px rgba(197,155,39,.35);
+  }
+  .ap-title{
+    font-family: 'Cinzel', serif;
+    font-size: 2rem;
+    color: var(--nuit);
+    margin-bottom: 1.5rem;
+  }
+  .ap-title i{ color: var(--or); margin-right: .5rem; }
+  .ap-quote{
+    font-size: 1.1rem;
       line-height: 1.8;
       color: var(--brume);
       font-style: italic;
@@ -138,46 +203,135 @@
 </style>
 
 
-{{-- ================= ACCUEIL ================= --}}
-
-
+{{-- ================= ACCUEIL HERO ================= --}}
 <header id="accueil" class="hero-split">
   <div class="hero-left">
-    <div class="hero-content">  
-      <h1>Paroisse Saint Michel Archange</h1>
-      <p class="sub">de la BAE</p>
+    <div class="hero-content">
+      <div class="hero-badge">
+        <i class="bi bi-geo-alt-fill"></i> Archidiocèse d'Abidjan • Abobo-Doumé
+      </div>
+      <img src="{{ asset('images/saint-vincent-logo.jpg') }}" class="crest d-block mx-auto" alt="Saint Vincent de Paul">
+      <h1>Saint Vincent de Paul</h1>
+      <p class="sub">D'Abobo Doumé — Apôtre de la Charité</p>
       <span class="hero-line"></span>
       <p class="verse">
-        «Saint Michel Archange , qui est comme Dieu.
+        « Que tout se fasse dans la charité » <small style="display:block; opacity:.85; font-style:italic;">(1 Corinthiens 16, 14)</small>
+        <b>Une paroisse fervente, fraternelle et solidaire au service de tous.</b>
       </p>
+      <div class="hero-actions mt-3">
+        <a href="{{ route('intentions.en-ligne.create') }}" class="btn btn-gold btn-lg fw-bold shadow">
+          <i class="bi bi-heart-fill text-danger me-2"></i>Intention de messe en ligne
+        </a>
+        <a href="#apropos" class="btn btn-outline-light btn-lg fw-semibold">
+          <i class="bi bi-church me-2"></i>Découvrir la paroisse
+        </a>
+      </div>
     </div>
   </div>
 
-  <div class="hero-right" style="background-image:url('{{ asset('images/1.png') }}')"></div> 
+  <div class="hero-right" style="background-image:url('{{ asset('images/eglise-facade.jpg') }}')"></div> 
 </header>
 
+{{-- ================= VITRINE DES LIEUX ET PATRON ================= --}}
+<div class="container parish-gallery-strip" style="max-width:1100px">
+  <div class="row g-3">
+    <div class="col-md-4">
+      <div class="photo-card">
+        <img src="{{ asset('images/eglise-facade.jpg') }}" alt="Façade de la paroisse Saint Vincent de Paul d'Abobo Doumé">
+        <div class="card-caption">
+          <h4>La Façade & Le Clocher</h4>
+          <p>« Saint Vincent de Paul, Apôtre de la Charité » surmonté de la Croix victorieuse.</p>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="photo-card">
+        <img src="{{ asset('images/eglise-interieur.jpg') }}" alt="Intérieur de l'église Saint Vincent de Paul">
+        <div class="card-caption">
+          <h4>Le Sanctuaire & La Nef</h4>
+          <p>Charpente voûtée en bois noble et bancs où notre communauté s'assemble dans la prière.</p>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="photo-card">
+        <img src="{{ asset('images/saint-vincent-logo.jpg') }}" alt="Icône de Saint Vincent de Paul">
+        <div class="card-caption">
+          <h4>Saint Vincent de Paul</h4>
+          <p>Notre saint patron : « Que tout se fasse dans la charité » au cœur de notre vie pastorale.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
 
-{{-- Horaires (à adapter) --}}
-
-
-<div class="times">
+{{-- ================= HORAIRES DES MESSES ET OFFICES ================= --}}
+<div class="times mt-4">
   <div class="container" style="max-width:1100px">
     <div class="times-card">
       <div class="row g-0">
-        <div class="col-md-4 time-item"><i class="bi bi-brightness-high"></i><div><b>Messe dominicale</b><span>Dimanche 07h00 et 9h00</span></div></div>
-        <div class="col-md-4 time-item"><i class="bi bi-book"></i><div><b>Messe en semaine</b><span>Du mardi au vendredi à 06h30 et 19h00</span></div></div>
-        <div class="col-md-4 time-item"><i class="bi bi-person-heart"></i><div><b>Confessions</b><span>Samedi de 16h00 à 17h30</span></div></div>
+        <div class="col-md-4 time-item">
+          <i class="bi bi-brightness-high"></i>
+          <div>
+            <b>Messes dominicales</b>
+            <span>Dimanche 07h00, 09h00 (Familles), 11h00 & 18h30</span>
+          </div>
+        </div>
+        <div class="col-md-4 time-item">
+          <i class="bi bi-book"></i>
+          <div>
+            <b>Messes en semaine</b>
+            <span>Mar au Ven: 06h30 & 19h00 | Sam: 06h30 & 18h30</span>
+          </div>
+        </div>
+        <div class="col-md-4 time-item">
+          <i class="bi bi-person-heart"></i>
+          <div>
+            <b>Sacrements & Adoration</b>
+            <span>Confessions: Sam 16h00 | Adoration: Jeu 18h30</span>
+          </div>
+        </div>
       </div>
     </div>
   </div>
 </div>
 
 
+{{-- ================= SECTION INTENTION DE MESSE EN LIGNE ================= --}}
+<section class="py-5" style="background: linear-gradient(135deg, rgba(212, 169, 55, 0.08) 0%, rgba(39, 72, 184, 0.06) 100%); border-bottom: 1px solid var(--parchemin);">
+  <div class="container" style="max-width:1100px">
+    <div class="row align-items-center g-4">
+      <div class="col-lg-8">
+        <span class="badge bg-warning-subtle text-dark border border-warning px-3 py-2 rounded-pill fw-semibold mb-2">
+          <i class="bi bi-candle-fill text-danger me-1"></i> Nouveau service paroissial
+        </span>
+        <h2 class="h3 fw-bold text-dark mt-2 mb-2" style="font-family:'Cinzel',serif">
+          Faites célébrer une messe sans vous déplacer
+        </h2>
+        <p class="text-muted mb-3" style="font-size:1.05rem">
+          Vous pouvez désormais confier vos intentions de prière (Action de grâce, Repos d'un défunt, Guérison, Examen...) directement depuis chez vous. Réglez votre offrande en toute sécurité via <strong>GeniusPay</strong> (Wave, Orange Money, MTN, Moov ou Carte bancaire) et recevez immédiatement votre reçu officiel de messe.
+        </p>
+        <div class="d-flex flex-wrap gap-3 small text-muted">
+          <span><i class="bi bi-check-circle-fill text-success me-1"></i> Offrande sécurisée</span>
+          <span><i class="bi bi-check-circle-fill text-success me-1"></i> Tirage hebdomadaire garanti</span>
+          <span><i class="bi bi-check-circle-fill text-success me-1"></i> Reçu officiel PDF instantané</span>
+        </div>
+      </div>
+      <div class="col-lg-4 text-lg-end">
+        <a href="{{ route('intentions.en-ligne.create') }}" class="btn btn-gold btn-lg py-3 px-4 fw-bold shadow-lg text-nowrap">
+          <i class="bi bi-heart-fill text-danger me-2"></i>Faire une intention de messe
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+
 {{-- ================= À PROPOS ================= --}}
 <section id="apropos" class="block">
   <div class="container" style="max-width:1100px">
-    <h2 class="section-title">Paroisse Saint Michel Archnage De La BAE</h2>
-    <p class="section-intro">Découvrez notre communauté à travers le mot de notre curé et la présentation de notre clergé.</p>
+    <h2 class="section-title">Paroisse Saint Vincent de Paul d'Abobo Doumé</h2>
+    <p class="section-intro">Découvrez notre communauté à travers le mot de notre curé, notre clergé dévoué et les mouvements paroissiaux.</p>
 
 
     <!-- Présentation du clergé -->
@@ -199,7 +353,7 @@
                 @if($membre->photo)
                 <img src="{{ asset('storage/' . $membre->photo) }}" class="rounded-circle" style="width: 120px; height: 120px; object-fit: cover; border: 3px solid var(--or);" alt="{{ $membre->nom_complet }}">
                 @else
-                <img src="{{ asset('images/michel.jfif') }}" class="rounded-circle" style="width: 120px; height: 120px; object-fit: cover; border: 3px solid var(--or);" alt="{{ $membre->nom_complet }}">
+                <img src="{{ asset('images/saint-vincent-logo.jpg') }}" class="rounded-circle" style="width: 120px; height: 120px; object-fit: cover; border: 3px solid var(--or);" alt="{{ $membre->nom_complet }}">
                 @endif
               </div>
               <h5 class="mb-1" style="font-family: 'Cinzel', serif;">Père {{ $membre->nom_complet }}</h5>
@@ -235,7 +389,7 @@
                   @if($membre->photo)
                   <img src="{{ asset('storage/' . $membre->photo) }}" class="rounded-circle" style="width: 80px; height: 80px; object-fit: cover; border: 2px solid var(--or);" alt="{{ $membre->nom_complet }}">
                   @else
-                  <img src="{{ asset('images/michel.jfif') }}" class="rounded-circle" style="width: 80px; height: 80px; object-fit: cover; border: 2px solid var(--or);" alt="{{ $membre->nom_complet }}">
+                  <img src="{{ asset('images/saint-vincent-logo.jpg') }}" class="rounded-circle" style="width: 80px; height: 80px; object-fit: cover; border: 2px solid var(--or);" alt="{{ $membre->nom_complet }}">
                   @endif
                 </div>
                 <h6 class="mb-1" style="font-family: 'Cinzel', serif;">{{ $membre->nom_complet }}</h6>
@@ -277,7 +431,7 @@
                     @if($mouvement->photo)
                     <img src="{{ asset('storage/' . $mouvement->photo) }}" class="rounded-circle" style="width: 60px; height: 60px; object-fit: cover; border: 2px solid var(--or);" alt="{{ $mouvement->nom }}">
                     @else
-                    <img src="{{ asset('images/michel.jfif') }}" class="rounded-circle" style="width: 60px; height: 60px; object-fit: cover; border: 2px solid var(--or);" alt="{{ $mouvement->nom }}">
+                    <img src="{{ asset('images/saint-vincent-logo.jpg') }}" class="rounded-circle" style="width: 60px; height: 60px; object-fit: cover; border: 2px solid var(--or);" alt="{{ $mouvement->nom }}">
                     @endif
                   </div>
                   <div class="flex-grow-1">

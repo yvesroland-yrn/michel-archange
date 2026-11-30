@@ -8,12 +8,13 @@ use PhpOffice\PhpWord\IOFactory;
 class IntentionController extends CrudController {
     protected string $model = Intention::class; protected string $route = 'intentions';
     protected string $titre = 'Intentions de messe'; protected string $singulier = 'Intention';
-    protected array $with = ['user']; protected array $searchable = ['demandeur', 'intention', 'recu_numero'];
+    protected array $with = ['user']; protected array $searchable = ['demandeur', 'telephone', 'email', 'intention', 'recu_numero', 'paiement_reference'];
 
     protected function fields(): array {
         return [
             'demandeur' => ['Demandeur', 'text', true],
             'telephone' => ['Téléphone', 'text'],
+            'email' => ['Email', 'email'],
             'type' => ['Type d\'intention', 'select', true, Intention::TYPES],
             'intention' => ['Intention', 'textarea', true],
             'offrande' => ['Offrande (FCFA)', 'number', true],
@@ -26,16 +27,26 @@ class IntentionController extends CrudController {
     protected function columns(): array {
         return [
             'Reçu' => 'recu_numero',
-            'Demandeur' => 'demandeur',
-            'Type' => fn ($i) => $i->type_libelle,
-            'Intention' => fn ($i) => str($i->intention)->limit(50),
-            'Offrande' => fn ($i) => number_format($i->offrande, 0, ',', ' '),
-            'Date' => 'date_messe',
+            'Origine' => fn ($i) => $i->origine === 'en_ligne'
+                ? '<span class="badge bg-info text-dark"><i class="bi bi-globe me-1"></i>En ligne</span>'
+                : '<span class="badge bg-secondary"><i class="bi bi-building me-1"></i>Guichet</span>',
+            'Demandeur' => fn ($i) => '<div><strong>' . e($i->demandeur) . '</strong>' . ($i->telephone ? '<br><small class="text-muted"><i class="bi bi-telephone"></i> ' . e($i->telephone) . '</small>' : '') . '</div>',
+            'Type' => fn ($i) => '<span class="badge bg-light text-dark border">' . e($i->type_libelle) . '</span>',
+            'Intention' => fn ($i) => e(str($i->intention)->limit(45)),
+            'Offrande' => fn ($i) => '<strong>' . number_format($i->offrande, 0, ',', ' ') . ' F</strong>' . ($i->origine === 'en_ligne' ? '<br>' . ($i->paiement_statut === 'paye' ? '<span class="badge bg-success" style="font-size:0.72rem"><i class="bi bi-check-circle"></i> Payé</span>' : '<span class="badge bg-warning text-dark" style="font-size:0.72rem"><i class="bi bi-hourglass-split"></i> ' . e($i->paiement_statut_libelle) . '</span>') : ''),
+            'Date' => fn ($i) => $i->date_messe ? $i->date_messe->format('d/m/Y') : '-',
+            'Statut' => fn ($i) => '<span class="badge ' . match($i->statut) { 'tiree' => 'bg-primary', 'celebree' => 'bg-success', default => 'bg-secondary' } . '">' . e($i->statut_libelle) . '</span>',
         ];
     }
 
     protected function links($item): array {
         $links = ['Reçu PDF' => route('intentions.recu', $item->id)];
+        if ($item->origine === 'en_ligne' && $item->recu_token) {
+            $links['Page reçu web'] = route('intentions.en-ligne.recu', $item->recu_token);
+        }
+        if ($item->origine === 'en_ligne' && $item->paiement_reference && $item->paiement_statut !== 'paye') {
+            $links['Vérifier paiement'] = route('intentions.verifier-paiement', $item->id);
+        }
         if ($item->statut === 'tiree') {
             $links['Marquer célébrée'] = route('intentions.celebrer', $item->id);
         }
@@ -48,6 +59,8 @@ class IntentionController extends CrudController {
                 'recu_numero' => Intention::prochainRecu(),
                 'user_id' => auth()->id(),
                 'statut' => 'en_attente',
+                'origine' => 'guichet',
+                'paiement_statut' => 'paye',
                 'numero_semaine' => Intention::getNumeroSemaine(),
             ];
         }
@@ -122,12 +135,71 @@ class IntentionController extends CrudController {
     // Override index pour utiliser la vue personnalisée
     public function index(Request $r)
     {
+        $filtre = $r->get('filtre', 'tous');
         $q = ($this->model)::with($this->with);
-        if ($r->filled('q') && $this->searchable) {
-            $q->where(fn ($w) => collect($this->searchable)->each(fn ($c) => $w->orWhere($c, 'like', '%'.$r->q.'%')));
+
+        if ($filtre === 'en_ligne') {
+            $q->where('origine', 'en_ligne');
+        } elseif ($filtre === 'en_ligne_paye') {
+            $q->where('origine', 'en_ligne')->where('paiement_statut', 'paye');
+        } elseif ($filtre === 'guichet') {
+            $q->where('origine', 'guichet');
         }
+
+        if ($r->filled('q') && $this->searchable) {
+            $term = str_replace(['\\', '%', '_'], ['\\\\', '\\%', '\\_'], mb_substr(trim((string) $r->get('q')), 0, 100));
+            $q->where(fn ($w) => collect($this->searchable)->each(fn ($c) => $w->orWhere($c, 'like', '%'.$term.'%')));
+        }
+
         $items = $q->orderBy($this->order, $this->dir)->paginate(20)->withQueryString();
-        return $this->view('intentions.index', ['items' => $items, 'columns' => $this->columns(), 'controller' => $this, 'searchable' => (bool) $this->searchable]);
+
+        $countTous = Intention::count();
+        $countEnLigne = Intention::where('origine', 'en_ligne')->count();
+        $countEnLignePayees = Intention::where('origine', 'en_ligne')->where('paiement_statut', 'paye')->count();
+        $countGuichet = Intention::where('origine', 'guichet')->count();
+
+        return $this->view('intentions.index', [
+            'items' => $items,
+            'columns' => $this->columns(),
+            'controller' => $this,
+            'searchable' => (bool) $this->searchable,
+            'filtre' => $filtre,
+            'countTous' => $countTous,
+            'countEnLigne' => $countEnLigne,
+            'countEnLignePayees' => $countEnLignePayees,
+            'countGuichet' => $countGuichet,
+        ]);
+    }
+
+    // Vérifier l'état d'un paiement en ligne directement auprès de GeniusPay
+    public function verifierPaiement(Intention $intention, \App\Services\GeniusPayService $geniusPay)
+    {
+        if (!$intention->paiement_reference) {
+            return back()->with('error', 'Aucune référence GeniusPay associée à cette intention.');
+        }
+
+        $payment = $geniusPay->getPayment($intention->paiement_reference);
+        if ($payment) {
+            $status = strtolower($payment['status'] ?? '');
+            if (in_array($status, ['completed', 'successful', 'paid'])) {
+                $intention->update([
+                    'paiement_statut' => 'paye',
+                    'paiement_methode' => $payment['payment_method'] ?? 'GeniusPay',
+                    'paiement_payload' => $payment,
+                ]);
+                return back()->with('ok', 'Paiement GeniusPay vérifié avec succès : Confirmé et Payé.');
+            } elseif (in_array($status, ['failed', 'cancelled'])) {
+                $intention->update([
+                    'paiement_statut' => 'echoue',
+                    'paiement_payload' => $payment,
+                ]);
+                return back()->with('error', 'Le paiement GeniusPay est marqué comme échoué ou annulé.');
+            } else {
+                return back()->with('ok', 'Statut actuel GeniusPay : ' . ($payment['status'] ?? 'en cours'));
+            }
+        }
+
+        return back()->with('error', 'Impossible de contacter l\'API GeniusPay pour cette transaction.');
     }
 
     // Exporter la liste simple (nom + intention) par type

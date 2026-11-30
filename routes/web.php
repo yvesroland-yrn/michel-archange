@@ -1,13 +1,23 @@
 <?php
 use App\Http\Controllers\{AuthController, HomeController, DashboardController, FideleController, BaptemeController, SacrementController, CebController,
-    MouvementController, ClasseCateController, CatechumeneController, CatechisteController, AnneeCatechetiqueController, CatecheseDashboardController, EvenementController, IntentionController, AnnonceController, FinanceController, UserController, PagesController, ClergeController, ConseilParoissialController, MouvementParoissialController, ContactController, DenierCulteController, CasuelController};
+    MouvementController, ClasseCateController, CatechumeneController, CatechisteController, AnneeCatechetiqueController, CatecheseDashboardController, EvenementController, IntentionController, IntentionEnLigneController, AnnonceController, FinanceController, UserController, PagesController, ClergeController, ConseilParoissialController, MouvementParoissialController, ContactController, DenierCulteController, CasuelController};
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', [PagesController::class, 'accueil'])->name('home');
 Route::get('apropos', [PagesController::class, 'apropos'])->name('apropos');
 Route::get('actualites', [PagesController::class, 'annonces'])->name('annonces');
 Route::get('contact', [PagesController::class, 'contact'])->name('contact');
-Route::post('contact/envoyer', [ContactController::class, 'envoyer'])->name('contact.envoyer');
+Route::post('contact/envoyer', [ContactController::class, 'envoyer'])->name('contact.envoyer')->middleware('throttle:5,1');
+
+// Demandes d'intentions de messe en ligne & GeniusPay
+Route::get('intentions-en-ligne', [IntentionEnLigneController::class, 'create'])->name('intentions.en-ligne.create');
+Route::post('intentions-en-ligne', [IntentionEnLigneController::class, 'store'])->name('intentions.en-ligne.store')->middleware('throttle:10,1');
+Route::get('intentions-en-ligne/succes/{token}', [IntentionEnLigneController::class, 'succes'])->name('intentions.en-ligne.succes')->middleware('throttle:60,1');
+Route::get('intentions-en-ligne/annuler/{token}', [IntentionEnLigneController::class, 'annuler'])->name('intentions.en-ligne.annuler')->middleware('throttle:60,1');
+Route::get('intentions-en-ligne/recu/{token}', [IntentionEnLigneController::class, 'recu'])->name('intentions.en-ligne.recu')->middleware('throttle:60,1');
+Route::get('intentions-en-ligne/recu/{token}/pdf', [IntentionEnLigneController::class, 'telechargerPdf'])->name('intentions.en-ligne.pdf')->middleware('throttle:60,1');
+Route::post('webhook/geniuspay', [IntentionEnLigneController::class, 'webhook'])->name('webhook.geniuspay');
+
 Route::get('connexion', [AuthController::class, 'form'])->name('login')->middleware('guest');
 Route::post('connexion', [AuthController::class, 'login'])->middleware(['guest', 'throttle:6,1']);
 Route::post('deconnexion', [AuthController::class, 'logout'])->name('logout')->middleware('auth');
@@ -81,6 +91,7 @@ Route::middleware('auth')->group(function () {
     Route::middleware('permission:intentions')->group(function () {
         Route::get('intentions/{intention}/recu', [IntentionController::class, 'recu'])->name('intentions.recu');
         Route::get('intentions/{intention}/celebrer', [IntentionController::class, 'celebrer'])->name('intentions.celebrer');
+        Route::get('intentions/{intention}/verifier-paiement', [IntentionController::class, 'verifierPaiement'])->name('intentions.verifier-paiement');
         Route::get('intentions/tirage', [IntentionController::class, 'tirage'])->name('intentions.tirage');
         Route::post('intentions/tirage', [IntentionController::class, 'effectuerTirage'])->name('intentions.effectuer-tirage');
         Route::get('intentions/liste', [IntentionController::class, 'listeSemaine'])->name('intentions.liste');

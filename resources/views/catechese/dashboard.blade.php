@@ -169,7 +169,7 @@
                         <tbody>
                             @foreach($stats['classes'] as $classe)
                             <tr>
-                                <td><strong>{!! $classe->niveau !!}{!! $classe->code ? " <span class='badge bg-primary'>{$classe->code}</span>" : '' !!}</strong></td>
+                                <td><strong>{{ $classe->niveau }}@if($classe->code) <span class="badge bg-primary">{{ $classe->code }}</span>@endif</strong></td>
                                 <td>{{ \App\Models\ClasseCate::getSections()[$classe->section] ?? $classe->section }}</td>
                                 <td>{{ $classe->catechistes->count() > 0 ? implode(', ', $classe->catechistes->map(fn ($c) => $c->nom . ' ' . $c->prenoms)->toArray()) : '—' }}</td>
                                 <td class="text-end"><strong>{{ $classe->catechumenes()->count() }}</strong></td>

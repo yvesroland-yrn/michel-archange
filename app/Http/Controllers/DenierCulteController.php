@@ -16,12 +16,13 @@ class DenierCulteController extends Controller {
         
         // Recherche
         if ($request->filled('q')) {
-            $query->where(function($q) use ($request) {
-                $q->where('donateur_nom', 'like', "%{$request->q}%")
-                    ->orWhere('numero_carnet_bapteme', 'like', "%{$request->q}%")
-                    ->orWhereHas('fidele', function($f) use ($request) {
-                        $f->where('nom', 'like', "%{$request->q}%")
-                            ->orWhere('prenoms', 'like', "%{$request->q}%");
+            $term = str_replace(['\\', '%', '_'], ['\\\\', '\\%', '\\_'], mb_substr(trim((string) $request->get('q')), 0, 100));
+            $query->where(function($q) use ($term) {
+                $q->where('donateur_nom', 'like', "%{$term}%")
+                    ->orWhere('numero_carnet_bapteme', 'like', "%{$term}%")
+                    ->orWhereHas('fidele', function($f) use ($term) {
+                        $f->where('nom', 'like', "%{$term}%")
+                            ->orWhere('prenoms', 'like', "%{$term}%");
                     });
             });
         }

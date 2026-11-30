@@ -11,9 +11,10 @@ class FideleController extends Controller {
             'numero_carnet_bapteme'=>'nullable|string|max:100','baptise'=>'nullable','confirme'=>'nullable','marie'=>'nullable'];
     }
     public function index(Request $r) {
-        $q = Fidele::with('ceb', 'bapteme')->when($r->q, fn ($x) => $x->where(fn ($w) =>
-            $w->where('nom', 'like', "%{$r->q}%")->orWhere('prenoms', 'like', "%{$r->q}%")->orWhere('telephone', 'like', "%{$r->q}%")))
-            ->when($r->ceb_id, fn ($x) => $x->where('ceb_id', $r->ceb_id))->orderBy('nom')->paginate(20)->withQueryString();
+        $term = $r->filled('q') ? str_replace(['\\', '%', '_'], ['\\\\', '\\%', '\\_'], mb_substr(trim((string) $r->get('q')), 0, 100)) : null;
+        $q = Fidele::with('ceb', 'bapteme')->when($term, fn ($x) => $x->where(fn ($w) =>
+            $w->where('nom', 'like', "%{$term}%")->orWhere('prenoms', 'like', "%{$term}%")->orWhere('telephone', 'like', "%{$term}%")))
+            ->when($r->filled('ceb_id') && is_numeric($r->ceb_id), fn ($x) => $x->where('ceb_id', (int) $r->ceb_id))->orderBy('nom')->paginate(20)->withQueryString();
         return view('fideles.index', ['fideles' => $q, 'cebs' => Ceb::orderBy('nom')->get()]);
     }
     public function create() { return view('fideles.form', ['fidele' => new Fidele(['statut' => 'actif']), 'cebs' => Ceb::orderBy('nom')->get()]); }

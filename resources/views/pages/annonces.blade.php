@@ -1,5 +1,5 @@
 @extends('layouts.public')
-@section('titre', 'Annonces - Paroisse Saint Michel Archange de la BAE')
+@section('titre', 'Annonces — Paroisse Saint Vincent de Paul d\'Abobo Doumé')
 @section('content')
 
 @php
@@ -131,15 +131,19 @@
 <header id="accueil" class="hero-split">
   <div class="hero-left">
     <div class="hero-content">
-      <h1>Nos Annonces </h1>
-      <p class="sub">Paroisse Saint Michel Archange BAE</p>
+      <div class="d-inline-flex align-items-center gap-2 px-3 py-1 mb-2 rounded-pill" style="background: rgba(197, 155, 39, 0.18); border: 1px solid var(--or); color: var(--or-clair); font-size: 0.8rem; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase;">
+        <i class="bi bi-geo-alt-fill"></i> Abobo-Doumé
+      </div>
+      <h1>Nos Annonces</h1>
+      <p class="sub">Paroisse Saint Vincent de Paul — Abobo Doumé</p>
       <span class="hero-line"></span>
       <p class="verse">
-        « Saint Michel Archange, défendez-nous dans le combat. »
+        « Que tout se fasse dans la charité » <small style="display:block; opacity:.85; font-style:italic;">(1 Co 16, 14)</small>
+        <b>Retrouvez toute l'actualité, les communiqués et l'agenda de notre paroisse.</b>
       </p>
     </div>
   </div>
-  <div class="hero-right" style="background-image:url('{{ asset('images/banniere.jpg') }}')"></div>
+  <div class="hero-right" style="background-image:url('{{ asset('images/eglise-facade.jpg') }}')"></div>
 </header>
 
 <section id="annonces" class="block">

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Connexion — Paroisse Saint Michel Archange</title>
+<title>Connexion — Paroisse Saint Vincent de Paul d'Abobo Doumé</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
@@ -12,17 +12,19 @@
 
 <style>
 :root{
-  --nuit: #0B1B3A;
-  --nuit-deep: #07122B;
-  --archange: #2748B8;
-  --or: #D4A937;
-  --or-clair: #F2D98A;
-  --ivoire: #FAF7F0;
+  --bordeaux: #7A1515;
+  --bordeaux-deep: #420A0A;
+  --nuit: #420A0A;
+  --nuit-deep: #250505;
+  --archange: #7A1515;
+  --or: #C59B27;
+  --or-clair: #E8C564;
+  --ivoire: #FBF9F4;
   --carte: #FFFFFF;
-  --encre: #1B2233;
-  --brume: #6B7590;
-  --parchemin: #E6E1D3;
-  --grad-ciel: linear-gradient(135deg, #07122B 0%, #0B1B3A 40%, #2748B8 100%);
+  --encre: #1D1714;
+  --brume: #6B6158;
+  --parchemin: #EAE2D2;
+  --grad-ciel: linear-gradient(135deg, #250505 0%, #4D0C0C 40%, #7A1515 100%);
 }
 *{box-sizing:border-box}
 .login-body{margin:0;font-family:'Inter',sans-serif;background:var(--ivoire);overflow-x:hidden}
@@ -169,11 +171,11 @@
 
   {{-- ========== IMAGE À GAUCHE ========== --}}
   <section class="art">
-    <div class="art-img" style="background-image:url('{{ asset('images/saint.jpg') }}')"></div>
+    <div class="art-img" style="background-image:url('{{ asset('images/saint-vincent-logo.jpg') }}')"></div>
     <div class="art-caption">
-      <span class="tag">Paroisse de la BAE</span>
-      <h2>Saint <span>Michel</span><br>Archange</h2>
-      <p>Défends-nous dans le combat. Sois notre secours contre la malice et les embûches du démon.</p>
+      <span class="tag">Abobo-Doumé</span>
+      <h2>Saint <span>Vincent</span><br>de Paul</h2>
+      <p>« Que tout ce que vous faites soit fait dans la charité. » Apôtre des démunis et guide spirituel de notre communauté.</p>
     </div>
   </section>
 
@@ -181,11 +183,11 @@
   <main class="side">
     <div class="box">
 
-      <div class="brand">Saint <b>Michel</b> Archange</div>
-      <div class="orn"><i class="bi bi-plus-lg"></i></div>
+      <div class="brand">Saint <b>Vincent</b> de Paul</div>
+      <div class="orn"><i class="bi bi-cross"></i></div>
 
       <h1>Connexion</h1>
-      <p class="hint">Espace de gestion de la paroisse.<br>Connectez-vous pour accéder à votre espace.</p>
+      <p class="hint">Espace pastoral et administratif de la paroisse.<br>Connectez-vous pour accéder à votre espace de gestion.</p>
 
       @if($errors->any())
         <div class="alert alert-danger py-2 small text-start">
@@ -219,7 +221,7 @@
       </form>
 
       <a href="{{ route('home') }}" class="back-link"><i class="bi bi-arrow-left"></i> Retour au site de la paroisse</a>
-      <p class="copy">© {{ date('Y') }} Paroisse Saint Michel Archange de la BAE</p>
+      <p class="copy">© {{ date('Y') }} Paroisse Saint Vincent de Paul d'Abobo Doumé</p>
     </div>
   </main>
 

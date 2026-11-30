@@ -1,9 +1,9 @@
 @extends('layouts.paroisse')
 @section('contenu')
 <div class="welcome mb-4">
-  <div class="motto"></div>
+  <div class="motto">« Que tout se fasse dans la charité » (1 Co 16, 14)</div>
   <h2>Tableau de bord {{ now()->year }}</h2>
-  <p>Vue d'ensemble de la vie de la paroisse Saint Michel Archange de la BAE.</p>
+  <p>Vue d'ensemble de la vie pastorale et administrative de la Paroisse Saint Vincent de Paul d'Abobo Doumé.</p>
 </div>
 
 @php
