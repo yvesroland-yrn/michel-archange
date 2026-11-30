@@ -222,24 +222,24 @@
     /* Barre de navigation mobile fixe en bas - Dock arrondi moderne */
     .mobile-nav-dock {
       position: fixed;
-      bottom: 1.5rem;
+      bottom: 0.75rem;
       left: 50%;
       transform: translateX(-50%);
-      background: linear-gradient(135deg, rgba(255, 255, 255, 0.95) 0%, rgba(250, 247, 240, 0.95) 100%);
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.98) 0%, rgba(250, 247, 240, 0.98) 100%);
       backdrop-filter: blur(20px);
       -webkit-backdrop-filter: blur(20px);
-      border: 1px solid rgba(212, 169, 55, 0.2);
-      padding: 0.8rem 1.2rem;
-      z-index: 1000;
+      border: 1.5px solid rgba(197, 155, 39, 0.35);
+      padding: 0.4rem 0.5rem;
+      z-index: 1040;
       display: flex;
       justify-content: space-around;
       align-items: center;
-      box-shadow: 0 8px 32px rgba(11, 27, 58, 0.15), 0 0 0 1px rgba(212, 169, 55, 0.1);
-      border-radius: 28px;
-      gap: 0.5rem;
+      box-shadow: 0 8px 30px rgba(66, 10, 10, 0.18), 0 0 0 1px rgba(197, 155, 39, 0.15);
+      border-radius: 20px;
+      gap: 0.25rem;
+      width: calc(100% - 20px);
+      max-width: 440px;
       animation: slideUp 0.6s cubic-bezier(0.4, 0, 0.2, 1);
-      max-width: 95%;
-      overflow: hidden;
     }
 
     @keyframes slideUp {
@@ -260,79 +260,89 @@
       justify-content: center;
       text-decoration: none;
       color: var(--encre);
-      padding: 0;
-      border-radius: 50%;
-      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-      width: 64px;
-      height: 64px;
+      padding: 5px 4px 4px;
+      border-radius: 12px;
+      transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+      flex: 1;
+      min-width: 0;
       position: relative;
-      flex-shrink: 0;
     }
 
     .mobile-nav-item i {
-      font-size: 1.7rem;
+      font-size: 1.25rem;
+      line-height: 1.1;
       color: var(--brume);
-      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      transition: all 0.25s ease;
     }
 
     .mobile-nav-item > div {
       position: relative;
       display: inline-block;
+      line-height: 1;
     }
 
     .mobile-nav-item > div + span {
-      margin-top: 0.2rem;
+      margin-top: 0.15rem;
     }
 
     .mobile-nav-item > i + span {
-      margin-top: 0.2rem;
+      margin-top: 0.15rem;
     }
 
     .mobile-nav-item span {
-      font-size: 0.65rem;
-      font-weight: 600;
+      font-size: 0.68rem;
+      font-weight: 700;
       color: var(--brume);
-      text-transform: uppercase;
+      margin-top: 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 100%;
       letter-spacing: 0.2px;
-      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      transition: all 0.25s ease;
     }
 
     .mobile-nav-item.active {
-      background: linear-gradient(135deg, var(--or) 0%, var(--or-clair) 100%);
-      box-shadow: 0 4px 12px rgba(212, 169, 55, 0.4);
-      transform: translateY(-2px);
+      background: linear-gradient(135deg, var(--bordeaux) 0%, var(--bordeaux-deep) 100%);
+      box-shadow: 0 3px 12px rgba(122, 21, 21, 0.35);
+      border: 1px solid var(--or);
     }
 
     .mobile-nav-item.active i,
     .mobile-nav-item.active span {
-      color: var(--nuit);
+      color: #FFFFFF;
     }
 
     .mobile-nav-item:hover {
-      background: rgba(212, 169, 55, 0.1);
+      background: rgba(197, 155, 39, 0.12);
       transform: translateY(-1px);
     }
 
     .mobile-nav-item:hover i {
-      color: var(--archange);
+      color: var(--bordeaux);
     }
 
     .mobile-nav-item:hover span {
-      color: var(--archange);
+      color: var(--bordeaux);
     }
 
     /* Badge de notification */
     .mobile-nav-badge {
       position: absolute;
-      top: -0.4rem;
-      right: -0.5rem;
+      top: -0.35rem;
+      right: -0.45rem;
       background: var(--flamme);
       color: #fff;
       font-size: 0.6rem;
       font-weight: 700;
-      width: 16px;
-      height: 16px;
-      border-radius: 50%;
+      padding: 0.1rem 0.35rem;
+      border-radius: 10px;
+      min-width: 16px;
+      text-align: center;
+      line-height: 1.1;
+      border: 1.5px solid #fff;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+    }
       display: flex;
       align-items: center;
       justify-content: center;
@@ -599,23 +609,23 @@
     width: 64px;
     height: 64px;
     border-radius: 50%;
-    background: linear-gradient(135deg, #0B1B3A 0%, #1e3a8a 60%, #2748B8 100%);
-    border: 3px solid #D4A937;
+    background: linear-gradient(135deg, var(--bordeaux) 0%, var(--bordeaux-deep) 100%);
+    border: 3px solid var(--or);
     color: #fff;
     display: flex;
     align-items: center;
     justify-content: center;
     font-size: 28px;
-    box-shadow: 0 10px 25px rgba(11, 27, 58, 0.4), 0 0 0 2px rgba(212, 169, 55, 0.35);
+    box-shadow: 0 10px 25px rgba(66, 10, 10, 0.4), 0 0 0 2px rgba(197, 155, 39, 0.35);
     position: relative;
     z-index: 2;
     transition: all 0.3s ease;
   }
   .fab-intention-trigger:hover .fab-btn-circle {
     transform: scale(1.08) rotate(5deg);
-    background: linear-gradient(135deg, #B8891F 0%, #F2D98A 50%, #D4A937 100%);
-    color: #07122B;
-    box-shadow: 0 14px 35px rgba(212, 169, 55, 0.6), 0 0 0 4px rgba(212, 169, 55, 0.4);
+    background: linear-gradient(135deg, var(--or) 0%, var(--or-clair) 100%);
+    color: var(--nuit-deep);
+    box-shadow: 0 14px 35px rgba(197, 155, 39, 0.6), 0 0 0 4px rgba(197, 155, 39, 0.4);
   }
   .fab-icon {
     width: 32px;
@@ -636,7 +646,7 @@
     width: 64px;
     height: 64px;
     border-radius: 50%;
-    border: 2px solid #D4A937;
+    border: 2px solid var(--or);
     pointer-events: none;
     animation: fab-ripple 2.4s infinite cubic-bezier(0.2, 0.6, 0.35, 1);
   }
@@ -650,12 +660,12 @@
 
   /* Étiquette latérale */
   .fab-pill-label {
-    background: linear-gradient(135deg, #0B1B3A 0%, #07122B 100%);
-    color: #FAF7F0;
-    border: 1.5px solid #D4A937;
+    background: linear-gradient(135deg, var(--bordeaux-deep) 0%, #250505 100%);
+    color: var(--ivoire);
+    border: 1.5px solid var(--or);
     padding: 8px 16px 8px 18px;
     border-radius: 999px;
-    box-shadow: 0 8px 24px rgba(11, 27, 58, 0.35);
+    box-shadow: 0 8px 24px rgba(66, 10, 10, 0.35);
     display: inline-flex;
     align-items: center;
     gap: 8px;
@@ -670,8 +680,8 @@
     color: #fff;
   }
   .fab-pill-badge {
-    background: linear-gradient(135deg, #D4A937 0%, #F2D98A 100%);
-    color: #0B1B3A;
+    background: linear-gradient(135deg, var(--or) 0%, var(--or-clair) 100%);
+    color: #250505;
     font-size: 0.72rem;
     font-weight: 800;
     padding: 2px 8px;
@@ -680,26 +690,107 @@
   }
   .fab-intention-trigger:hover .fab-pill-label {
     transform: translateX(-4px);
-    border-color: #F2D98A;
-    box-shadow: 0 10px 28px rgba(212, 169, 55, 0.4);
+    border-color: var(--or-clair);
+    box-shadow: 0 10px 28px rgba(197, 155, 39, 0.4);
   }
 
-  /* Responsive Mobile */
+  /* Responsive Mobile / Tablette */
   @media (max-width: 991.98px) {
+    .to-top {
+      bottom: 80px;
+      left: 12px;
+      width: 40px;
+      height: 40px;
+    }
     .fab-intention-container {
-      bottom: 92px;
-      right: 18px;
+      bottom: 76px;
+      right: 12px;
+      z-index: 1045;
+    }
+    .fab-intention-trigger {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 14px 5px 6px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, var(--bordeaux) 0%, var(--bordeaux-deep) 100%);
+      border: 1.5px solid var(--or);
+      box-shadow: 0 6px 20px rgba(66, 10, 10, 0.45), 0 0 0 1px rgba(197, 155, 39, 0.3);
     }
     .fab-btn-circle {
-      width: 58px;
-      height: 58px;
+      width: 38px;
+      height: 38px;
+      min-width: 38px;
+      box-shadow: none;
+      border: 1.5px solid var(--or-clair);
+      background: linear-gradient(135deg, var(--or) 0%, var(--or-clair) 100%);
+      color: var(--nuit-deep);
+    }
+    .fab-icon {
+      width: 20px;
+      height: 20px;
     }
     .fab-pulse-ring, .fab-pulse-ring-2 {
-      width: 58px;
-      height: 58px;
+      display: none;
     }
     .fab-pill-label {
-      display: none !important;
+      display: inline-flex !important;
+      align-items: center;
+      gap: 6px;
+      background: transparent;
+      border: none;
+      padding: 0;
+      box-shadow: none;
+      order: 1;
+    }
+    .fab-pill-title {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #FFFFFF;
+      white-space: nowrap;
+      letter-spacing: 0.3px;
+    }
+    .fab-pill-badge {
+      font-size: 0.62rem;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, var(--or) 0%, var(--or-clair) 100%);
+      color: #250505;
+      white-space: nowrap;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .to-top {
+      bottom: 74px;
+      left: 8px;
+      width: 36px;
+      height: 36px;
+    }
+    .fab-intention-container {
+      bottom: 72px;
+      right: 8px;
+    }
+    .fab-intention-trigger {
+      padding: 4px 10px 4px 5px;
+      gap: 6px;
+    }
+    .fab-btn-circle {
+      width: 32px;
+      height: 32px;
+      min-width: 32px;
+    }
+    .fab-icon {
+      width: 17px;
+      height: 17px;
+    }
+    .fab-pill-title {
+      font-size: 0.74rem;
+    }
+    .fab-pill-badge {
+      font-size: 0.58rem;
+      padding: 1px 5px;
     }
   }
 
@@ -744,21 +835,26 @@
 <nav class="mobile-nav-dock d-lg-none">
   <a href="{{ route('home') }}" class="mobile-nav-item {{ request()->routeIs('home') ? 'active' : '' }}" aria-label="Accueil">
     <i class="bi bi-house-door-fill"></i>
+    <span>Accueil</span>
   </a>
   <a href="{{ route('apropos') }}" class="mobile-nav-item {{ request()->routeIs('apropos') ? 'active' : '' }}" aria-label="À propos">
     <i class="bi bi-info-circle-fill"></i>
+    <span>À propos</span>
   </a>
   <a href="{{ route('annonces') }}" class="mobile-nav-item {{ request()->routeIs('annonces') ? 'active' : '' }}" aria-label="Annonces">
     <div style="position: relative;">
       <i class="bi bi-megaphone-fill"></i>
       <span class="mobile-nav-badge">3</span>
     </div>
+    <span>Annonces</span>
   </a>
   <a href="{{ route('contact') }}" class="mobile-nav-item {{ request()->routeIs('contact') ? 'active' : '' }}" aria-label="Contact">
     <i class="bi bi-envelope-fill"></i>
+    <span>Contact</span>
   </a>
-  <a href="{{ route('login') }}" class="mobile-nav-item {{ request()->routeIs('login') ? 'active' : '' }}" aria-label="Compte">
+  <a href="{{ route('login') }}" class="mobile-nav-item {{ request()->routeIs('login') ? 'active' : '' }}" aria-label="Espace de gestion">
     <i class="bi bi-person-fill"></i>
+    <span>Connexion</span>
   </a>
 </nav>
 

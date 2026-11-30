@@ -192,7 +192,8 @@
     .hero-left{ flex:none; padding:2.5rem 1.5rem; border-right:none; border-bottom:3px solid var(--or); }
     .hero-right{ position:relative; inset:auto; height:360px; }
     .hero-content{ max-width:100%; }
-    
+    .hero-actions{ width:100%; }
+    .hero-actions .btn{ width:100%; justify-content:center; }
   }
 
   /* Section Mot du curÃ© */
