@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>@yield('titre', 'Paroisse Saint Vincent de Paul d\'Abobo Doumé')</title>
-<meta name="description" content="Site officiel de la paroisse Saint Vincent de Paul d'Abobo Doumé (Archidiocèse d'Abidjan) : horaires des messes, offrandes de messe en ligne, annonces et vie communautaire.">
+<meta name="description" content="Site officiel de la paroisse Saint Vincent de Paul d'Abobo Doumé (Diocèse de Yopougon) : horaires des messes, offrandes de messe en ligne, annonces et vie communautaire.">
 <link rel="icon" href="{{ asset('images/saint-vincent-logo.jpg') }}" type="image/jpeg">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -778,7 +778,7 @@
           <button type="button">S'ABONNER</button>
         </div>
         <div class="mt-3">
-          <small class="text-muted">Archidiocèse d'Abidjan • Abobo-Doumé</small>
+          <small class="text-muted">Diocèse de Yopougon • Abobo-Doumé</small>
         </div>
       </div>
 

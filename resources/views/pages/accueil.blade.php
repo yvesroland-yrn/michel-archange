@@ -208,7 +208,7 @@
   <div class="hero-left">
     <div class="hero-content">
       <div class="hero-badge">
-        <i class="bi bi-geo-alt-fill"></i> Archidiocèse d'Abidjan • Abobo-Doumé
+        <i class="bi bi-geo-alt-fill"></i> Diocèse de Yopougon • Abobo-Doumé
       </div>
       <img src="{{ asset('images/saint-vincent-logo.jpg') }}" class="crest d-block mx-auto" alt="Saint Vincent de Paul">
       <h1>Saint Vincent de Paul</h1>

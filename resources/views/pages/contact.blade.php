@@ -118,7 +118,7 @@
     <div class="row g-4">
       <div class="col-lg-5">
         <div class="contact-card h-100">
-          <div class="contact-line"><i class="bi bi-geo-alt-fill"></i><div><b>Adresse</b><span>Paroisse Saint Vincent de Paul, Abobo-Doumé<br>Archidiocèse d'Abidjan, Côte d'Ivoire</span></div></div>
+          <div class="contact-line"><i class="bi bi-geo-alt-fill"></i><div><b>Adresse</b><span>Paroisse Saint Vincent de Paul, Abobo-Doumé<br>Diocèse de Yopougon, Côte d'Ivoire</span></div></div>
           <div class="contact-line"><i class="bi bi-telephone-fill"></i><div><b>Téléphone</b><a href="tel:+2252520000000">+225 25 20 00 00 00</a> / <a href="tel:+2250700000000">+225 07 00 00 00 00</a></div></div>
           <div class="contact-line"><i class="bi bi-envelope-fill"></i><div><b>E-mail</b><a href="mailto:contact@saintvincent-abobodoume.ci">contact@saintvincent-abobodoume.ci</a></div></div>
           <div class="contact-line mb-0"><i class="bi bi-clock-fill"></i><div><b>Accueil & Secrétariat</b><span>Mardi au Vendredi : 08h30 – 12h30 & 15h00 – 18h00<br>Samedi : 08h30 – 12h00</span></div></div>

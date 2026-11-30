@@ -11,7 +11,7 @@
   <div class="hero-left">
     <div class="hero-content">
       <div class="d-inline-flex align-items-center gap-2 px-3 py-1 mb-2 rounded-pill" style="background: rgba(197, 155, 39, 0.18); border: 1px solid var(--or); color: var(--or-clair); font-size: 0.8rem; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase;">
-        <i class="bi bi-geo-alt-fill"></i> Abobo-Doumé
+        <i class="bi bi-geo-alt-fill"></i> Diocèse de Yopougon • Abobo-Doumé
       </div>
       <h1>À Propos</h1>
       <p class="sub">Paroisse Saint Vincent de Paul — Apôtre de la Charité</p>

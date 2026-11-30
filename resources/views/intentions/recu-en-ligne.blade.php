@@ -146,7 +146,7 @@
     <div class="receipt-header">
       <img src="{{ asset('images/saint-vincent-logo.jpg') }}" alt="Saint Vincent de Paul" class="receipt-logo">
       <div class="receipt-parish-name">PAROISSE SAINT VINCENT DE PAUL</div>
-      <div class="small text-white-50 text-uppercase tracking-wider">Archidiocèse d'Abidjan • Abobo-Doumé</div>
+      <div class="small text-white-50 text-uppercase tracking-wider">Diocèse de Yopougon • Abobo-Doumé</div>
       <div>
         <span class="receipt-title-badge">REÇU D'INTENTION DE MESSE EN LIGNE</span>
       </div>

@@ -362,7 +362,7 @@ class DatabaseSeeder extends Seeder
             'fidele_id' => $fideleModels[6]->id,
             'date_celebration' => '2023-05-28',
             'lieu' => 'Église Saint Vincent de Paul d\'Abobo Doumé',
-            'ministre' => 'Monseigneur l\'Archevêque d\'Abidjan',
+            'ministre' => 'Monseigneur Jean Salomon Lezoutié, Évêque de Yopougon',
             'temoin1' => 'Marie-Chantal Kouadio',
             'observations' => 'Sacrement de la Confirmation reçu avec ferveur.'
         ]);

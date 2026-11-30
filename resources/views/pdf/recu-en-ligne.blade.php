@@ -129,7 +129,7 @@
       <img src="{{ $logoSrc }}" class="logo" alt="Saint Vincent de Paul"><br>
     @endif
     <div class="parish-title">PAROISSE SAINT VINCENT DE PAUL D'ABOBO DOUMÉ</div>
-    <div class="sub-title">Archidiocèse d'Abidjan • Abobo-Doumé</div>
+    <div class="sub-title">Diocèse de Yopougon • Abobo-Doumé</div>
     <div class="doc-title">REÇU D'INTENTION DE MESSE EN LIGNE</div>
     <div class="doc-number">N° {{ $intention->recu_numero }}</div>
   </div>

@@ -1,10 +1,10 @@
-<!doctype html>
+﻿<!doctype html>
 <html lang="fr">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Paroisse Saint Vincent de Paul d'Abobo Doum�</title>
-<meta name="description" content="Site de la Paroisse Saint Vincent de Paul d'Abobo Doum� : horaires des messes, annonces, rendez-vous et contact.">
+<title>Paroisse Saint Vincent de Paul d'Abobo Doumé</title>
+<meta name="description" content="Site de la Paroisse Saint Vincent de Paul d'Abobo Doumé : horaires des messes, annonces, rendez-vous et contact.">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -80,7 +80,7 @@
   .section-title::after{content:"";display:block;width:56px;height:3px;background:var(--or);margin-top:.7rem;border-radius:2px}
   .section-intro{color:var(--brume);max-width:40rem;margin-bottom:2.2rem}
 
-  /* À propos */
+  /* Ã€ propos */
   .about-photo{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:1rem;border:1px solid var(--parchemin);background:var(--or-clair)}
   .about-text p{max-width:38rem}
   .pillars{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:1rem;margin-top:1.8rem}
@@ -215,7 +215,7 @@
 
   @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.to-top{transition:none}}
 
- /* Logo du développeur (Codyng) — bandeau bas de page */
+ /* Logo du dÃ©veloppeur (Codyng) â€” bandeau bas de page */
   .developer-credit{
     display:flex;
     align-items:center;
@@ -279,7 +279,7 @@
   <div class="container" style="max-width:1100px">
     <a class="navbar-brand" href="#accueil">
       <img src="{{ asset('images/saint-vincent-logo.jpg') }}" alt="Saint Vincent de Paul">
-      <span class="brand-name">Saint Vincent de Paul<small>Abobo Doum�</small></span>
+      <span class="brand-name">Saint Vincent de Paul<small>Abobo Doumé</small></span>
     </a>
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu" aria-controls="menu" aria-expanded="false" aria-label="Ouvrir le menu">
       <span class="navbar-toggler-icon"></span>
@@ -287,7 +287,7 @@
     <div class="collapse navbar-collapse" id="menu">
       <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-1">
         <li class="nav-item"><a class="nav-link" href="#accueil">Accueil</a></li>
-        <li class="nav-item"><a class="nav-link" href="#apropos">À propos</a></li>
+        <li class="nav-item"><a class="nav-link" href="#apropos">Ã€ propos</a></li>
         <li class="nav-item"><a class="nav-link" href="#annonces">Annonces</a></li>
         <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
         <li class="nav-item ms-lg-2 mt-2 mt-lg-0">
@@ -303,8 +303,8 @@
   <div class="container" style="max-width:1100px">
     <img src="{{ asset('images/saint-vincent-logo.jpg') }}" class="crest" alt="Saint Vincent de Paul">
     <h1>Paroisse Saint Vincent de Paul</h1>
-    <p class="sub">d'Abobo Doum�</p>
-    <p class="verse">« Saint Vincent de Paul, défendez-nous dans le combat. » <b>Une communauté qui prie, se rassemble et sert.</b></p>
+    <p class="sub">d'Abobo Doumé</p>
+    <p class="verse">Â« Saint Vincent de Paul, dÃ©fendez-nous dans le combat. Â» <b>Une communautÃ© qui prie, se rassemble et sert.</b></p>
     <div class="hero-actions">
       <a href="#annonces" class="btn btn-gold btn-lg px-4"><i class="bi bi-megaphone me-2"></i>Voir les annonces</a>
       <a href="#contact" class="btn btn-outline-light-soft btn-lg px-4"><i class="bi bi-envelope me-2"></i>Nous contacter</a>
@@ -312,78 +312,78 @@
   </div>
 </header>
 
-{{-- Horaires (à adapter) --}}
+{{-- Horaires (Ã  adapter) --}}
 <div class="times">
   <div class="container" style="max-width:1100px">
     <div class="times-card">
       <div class="row g-0">
-        <div class="col-md-4 time-item"><i class="bi bi-brightness-high"></i><div><b>Messe dominicale</b><span>Dimanche à 07h00 - Dimanche 9h00</span></div></div>
-        <div class="col-md-4 time-item"><i class="bi bi-book"></i><div><b>Messe en semaine</b><span>Du mardi au vendredi à 06h30</span></div></div>
-        <div class="col-md-4 time-item"><i class="bi bi-person-heart"></i><div><b>Confessions</b><span>Samedi de 16h00 à 17h30</span></div></div>
+        <div class="col-md-4 time-item"><i class="bi bi-brightness-high"></i><div><b>Messe dominicale</b><span>Dimanche Ã  07h00 - Dimanche 9h00</span></div></div>
+        <div class="col-md-4 time-item"><i class="bi bi-book"></i><div><b>Messe en semaine</b><span>Du mardi au vendredi Ã  06h30</span></div></div>
+        <div class="col-md-4 time-item"><i class="bi bi-person-heart"></i><div><b>Confessions</b><span>Samedi de 16h00 Ã  17h30</span></div></div>
       </div>
     </div>
   </div>
 </div>
 
-{{-- ================= À PROPOS ================= --}}
+{{-- ================= Ã€ PROPOS ================= --}}
 <section id="apropos" class="block">
   <div class="container" style="max-width:1100px">
-    <h2 class="section-title">Paroisse Saint Vincent de Paul d'Abobo Doum�</h2>
-    <p class="section-intro">Découvrez notre communauté à travers le mot de notre curé et la présentation de notre clergé.</p>
+    <h2 class="section-title">Paroisse Saint Vincent de Paul d'Abobo Doumé</h2>
+    <p class="section-intro">DÃ©couvrez notre communautÃ© Ã  travers le mot de notre curÃ© et la prÃ©sentation de notre clergÃ©.</p>
     
-    <!-- Mot du curé -->
+    <!-- Mot du curÃ© -->
     <div class="card border-0 shadow-sm mb-5" style="border-radius: 1rem; overflow: hidden;">
       <div class="row g-0">
         <div class="col-lg-4">
-          <img src="{{ asset('images/saint-vincent-logo.jpg') }}" class="h-100 w-100 object-fit-cover" style="min-height: 300px;" alt="Le curé de la paroisse">
+          <img src="{{ asset('images/saint-vincent-logo.jpg') }}" class="h-100 w-100 object-fit-cover" style="min-height: 300px;" alt="Le curÃ© de la paroisse">
         </div>
         <div class="col-lg-8">
           <div class="card-body p-4 p-lg-5">
             <h3 class="h4 mb-3" style="font-family: 'Cinzel', serif; color: var(--or);">
-              <i class="bi bi-quote me-2"></i>Mot du curé
+              <i class="bi bi-quote me-2"></i>Mot du curÃ©
             </h3>
             <div class="mb-3">
-              <span class="badge" style="background: var(--or); color: var(--nuit);">Curé de la paroisse</span>
+              <span class="badge" style="background: var(--or); color: var(--nuit);">CurÃ© de la paroisse</span>
             </div>
             <p class="fst-italic text-muted mb-3">
-              « Chers paroissiens, que la paix du Christ soit avec vous. Notre paroisse est une famille où chacun trouve sa place. 
-              Ensemble, nous vivons notre foi à travers la prière, les sacrements et le service fraternel. 
-              Saint Vincent de Paul, notre patron, nous inspire à combattre le mal et à servir Dieu avec courage. »
+              Â« Chers paroissiens, que la paix du Christ soit avec vous. Notre paroisse est une famille oÃ¹ chacun trouve sa place. 
+              Ensemble, nous vivons notre foi Ã  travers la priÃ¨re, les sacrements et le service fraternel. 
+              Saint Vincent de Paul, notre patron, nous inspire Ã  combattre le mal et Ã  servir Dieu avec courage. Â»
             </p>
             <p class="mb-0">
-              Bienvenue dans notre communauté. Que votre visite sur ce site soit une bénédiction pour vous.
+              Bienvenue dans notre communautÃ©. Que votre visite sur ce site soit une bÃ©nÃ©diction pour vous.
             </p>
             <div class="mt-4 pt-3 border-top">
-              <strong style="font-family: 'Cinzel', serif;">Père [Nom du Curé]</strong>
+              <strong style="font-family: 'Cinzel', serif;">PÃ¨re [Nom du CurÃ©]</strong>
               <br>
-              <small class="text-muted">Curé de la Paroisse Saint Vincent de Paul d'Abobo Doum�</small>
+              <small class="text-muted">CurÃ© de la Paroisse Saint Vincent de Paul d'Abobo Doumé</small>
             </div>
           </div>
         </div>
       </div>
     </div>
 
-    <!-- Présentation du clergé -->
+    <!-- PrÃ©sentation du clergÃ© -->
     <div class="card border-0 shadow-sm" style="border-radius: 1rem;">
       <div class="card-body p-4 p-lg-5">
         <h3 class="h4 mb-4" style="font-family: 'Cinzel', serif; color: var(--or);">
-          <i class="bi bi-people-fill me-2"></i>Notre clergé
+          <i class="bi bi-people-fill me-2"></i>Notre clergÃ©
         </h3>
         <p class="text-muted mb-4">
-          Notre clergé se dévoue au service spirituel et pastoral de notre communauté. 
-          Chaque membre apporte sa contribution à la vie de notre paroisse.
+          Notre clergÃ© se dÃ©voue au service spirituel et pastoral de notre communautÃ©. 
+          Chaque membre apporte sa contribution Ã  la vie de notre paroisse.
         </p>
         
         <div class="row g-4">
-          <!-- Curé -->
+          <!-- CurÃ© -->
           <div class="col-md-6 col-lg-4">
             <div class="text-center">
               <div class="mb-3">
-                <img src="{{ asset('images/saint-vincent-logo.jpg') }}" class="rounded-circle" style="width: 120px; height: 120px; object-fit: cover; border: 3px solid var(--or);" alt="Curé">
+                <img src="{{ asset('images/saint-vincent-logo.jpg') }}" class="rounded-circle" style="width: 120px; height: 120px; object-fit: cover; border: 3px solid var(--or);" alt="CurÃ©">
               </div>
-              <h5 class="mb-1" style="font-family: 'Cinzel', serif;">Père [Nom]</h5>
-              <p class="text-muted small mb-2">Curé</p>
-              <p class="small text-muted">Responsable de la paroisse et guide spirituel de la communauté.</p>
+              <h5 class="mb-1" style="font-family: 'Cinzel', serif;">PÃ¨re [Nom]</h5>
+              <p class="text-muted small mb-2">CurÃ©</p>
+              <p class="small text-muted">Responsable de la paroisse et guide spirituel de la communautÃ©.</p>
             </div>
           </div>
           
@@ -393,9 +393,9 @@
               <div class="mb-3">
                 <img src="{{ asset('images/saint-vincent-logo.jpg') }}" class="rounded-circle" style="width: 120px; height: 120px; object-fit: cover; border: 3px solid var(--gold);" alt="Vicaire">
               </div>
-              <h5 class="mb-1" style="font-family: 'Cinzel', serif;">Père [Nom]</h5>
+              <h5 class="mb-1" style="font-family: 'Cinzel', serif;">PÃ¨re [Nom]</h5>
               <p class="text-muted small mb-2">Vicaire</p>
-              <p class="small text-muted">Assiste le curé dans les tâches pastorales et administratives.</p>
+              <p class="small text-muted">Assiste le curÃ© dans les tÃ¢ches pastorales et administratives.</p>
             </div>
           </div>
           
@@ -407,7 +407,7 @@
               </div>
               <h5 class="mb-1" style="font-family: 'Cinzel', serif;">Diacre [Nom]</h5>
               <p class="text-muted small mb-2">Diacre permanent</p>
-              <p class="small text-muted">Service de la charité et assistance aux familles dans le besoin.</p>
+              <p class="small text-muted">Service de la charitÃ© et assistance aux familles dans le besoin.</p>
             </div>
           </div>
         </div>
@@ -421,19 +421,19 @@
           <i class="bi bi-person-workspace me-2"></i>Conseil de la paroisse
         </h3>
         <p class="text-muted mb-4">
-          Le conseil de la paroisse assiste le curé dans la gestion administrative et pastorale de la communauté.
+          Le conseil de la paroisse assiste le curÃ© dans la gestion administrative et pastorale de la communautÃ©.
         </p>
         
         <div class="row g-4">
-          <!-- Président -->
+          <!-- PrÃ©sident -->
           <div class="col-md-6 col-lg-3">
             <div class="card h-100 border-0 shadow-sm" style="border-radius: .8rem;">
               <div class="card-body text-center p-3">
                 <div class="mb-3">
                   <img src="{{ asset('images/saint-vincent-logo.jpg') }}" class="rounded-circle" style="width: 80px; height: 80px; object-fit: cover; border: 2px solid var(--or);" alt="Membre du conseil">
                 </div>
-                <h6 class="mb-1" style="font-family: 'Cinzel', serif;">[Nom Prénom]</h6>
-                <p class="text-muted small mb-2">Président</p>
+                <h6 class="mb-1" style="font-family: 'Cinzel', serif;">[Nom PrÃ©nom]</h6>
+                <p class="text-muted small mb-2">PrÃ©sident</p>
                 <a href="tel:+2250000000000" class="btn btn-sm btn-outline-dark" style="border-color: var(--or); color: var(--encre);">
                   <i class="bi bi-telephone me-1"></i>+225 00 00 00 00
                 </a>
@@ -441,15 +441,15 @@
             </div>
           </div>
           
-          <!-- Secrétaire -->
+          <!-- SecrÃ©taire -->
           <div class="col-md-6 col-lg-3">
             <div class="card h-100 border-0 shadow-sm" style="border-radius: .8rem;">
               <div class="card-body text-center p-3">
                 <div class="mb-3">
                   <img src="{{ asset('images/saint-vincent-logo.jpg') }}" class="rounded-circle" style="width: 80px; height: 80px; object-fit: cover; border: 2px solid var(--or);" alt="Membre du conseil">
                 </div>
-                <h6 class="mb-1" style="font-family: 'Cinzel', serif;">[Nom Prénom]</h6>
-                <p class="text-muted small mb-2">Secrétaire</p>
+                <h6 class="mb-1" style="font-family: 'Cinzel', serif;">[Nom PrÃ©nom]</h6>
+                <p class="text-muted small mb-2">SecrÃ©taire</p>
                 <a href="tel:+2250000000000" class="btn btn-sm btn-outline-dark" style="border-color: var(--or); color: var(--encre);">
                   <i class="bi bi-telephone me-1"></i>+225 00 00 00 00
                 </a>
@@ -457,15 +457,15 @@
             </div>
           </div>
           
-          <!-- Trésorier -->
+          <!-- TrÃ©sorier -->
           <div class="col-md-6 col-lg-3">
             <div class="card h-100 border-0 shadow-sm" style="border-radius: .8rem;">
               <div class="card-body text-center p-3">
                 <div class="mb-3">
                   <img src="{{ asset('images/saint-vincent-logo.jpg') }}" class="rounded-circle" style="width: 80px; height: 80px; object-fit: cover; border: 2px solid var(--or);" alt="Membre du conseil">
                 </div>
-                <h6 class="mb-1" style="font-family: 'Cinzel', serif;">[Nom Prénom]</h6>
-                <p class="text-muted small mb-2">Trésorier</p>
+                <h6 class="mb-1" style="font-family: 'Cinzel', serif;">[Nom PrÃ©nom]</h6>
+                <p class="text-muted small mb-2">TrÃ©sorier</p>
                 <a href="tel:+2250000000000" class="btn btn-sm btn-outline-dark" style="border-color: var(--or); color: var(--encre);">
                   <i class="bi bi-telephone me-1"></i>+225 00 00 00 00
                 </a>
@@ -480,7 +480,7 @@
                 <div class="mb-3">
                   <img src="{{ asset('images/saint-vincent-logo.jpg') }}" class="rounded-circle" style="width: 80px; height: 80px; object-fit: cover; border: 2px solid var(--or);" alt="Membre du conseil">
                 </div>
-                <h6 class="mb-1" style="font-family: 'Cinzel', serif;">[Nom Prénom]</h6>
+                <h6 class="mb-1" style="font-family: 'Cinzel', serif;">[Nom PrÃ©nom]</h6>
                 <p class="text-muted small mb-2">Membre</p>
                 <a href="tel:+2250000000000" class="btn btn-sm btn-outline-dark" style="border-color: var(--or); color: var(--encre);">
                   <i class="bi bi-telephone me-1"></i>+225 00 00 00 00
@@ -499,7 +499,7 @@
           <i class="bi bi-music-note-beamed me-2"></i>Responsables de mouvements
         </h3>
         <p class="text-muted mb-4">
-          Nos mouvements paroissiaux sont animés par des responsables dévoués qui organisent les activités spirituelles et sociales.
+          Nos mouvements paroissiaux sont animÃ©s par des responsables dÃ©vouÃ©s qui organisent les activitÃ©s spirituelles et sociales.
         </p>
         
         <div class="row g-4">
@@ -513,7 +513,7 @@
                   </div>
                   <div class="flex-grow-1">
                     <span class="badge mb-1" style="background: var(--or); color: var(--nuit); font-size: 0.75rem;">Chorale</span>
-                    <h6 class="mb-1" style="font-family: 'Cinzel', serif;">[Nom Prénom]</h6>
+                    <h6 class="mb-1" style="font-family: 'Cinzel', serif;">[Nom PrÃ©nom]</h6>
                     <a href="tel:+2250000000000" class="btn btn-sm btn-link p-0" style="color: var(--encre);">
                       <i class="bi bi-telephone me-1"></i>+225 00 00 00 00
                     </a>
@@ -533,7 +533,7 @@
                   </div>
                   <div class="flex-grow-1">
                     <span class="badge mb-1" style="background: var(--or); color: var(--nuit); font-size: 0.75rem;">Legion de Marie</span>
-                    <h6 class="mb-1" style="font-family: 'Cinzel', serif;">[Nom Prénom]</h6>
+                    <h6 class="mb-1" style="font-family: 'Cinzel', serif;">[Nom PrÃ©nom]</h6>
                     <a href="tel:+2250000000000" class="btn btn-sm btn-link p-0" style="color: var(--encre);">
                       <i class="bi bi-telephone me-1"></i>+225 00 00 00 00
                     </a>
@@ -553,7 +553,7 @@
                   </div>
                   <div class="flex-grow-1">
                     <span class="badge mb-1" style="background: var(--or); color: var(--nuit); font-size: 0.75rem;">Serviteurs de l'Autel</span>
-                    <h6 class="mb-1" style="font-family: 'Cinzel', serif;">[Nom Prénom]</h6>
+                    <h6 class="mb-1" style="font-family: 'Cinzel', serif;">[Nom PrÃ©nom]</h6>
                     <a href="tel:+2250000000000" class="btn btn-sm btn-link p-0" style="color: var(--encre);">
                       <i class="bi bi-telephone me-1"></i>+225 00 00 00 00
                     </a>
@@ -573,7 +573,7 @@
                   </div>
                   <div class="flex-grow-1">
                     <span class="badge mb-1" style="background: var(--or); color: var(--nuit); font-size: 0.75rem;">CEB</span>
-                    <h6 class="mb-1" style="font-family: 'Cinzel', serif;">[Nom Prénom]</h6>
+                    <h6 class="mb-1" style="font-family: 'Cinzel', serif;">[Nom PrÃ©nom]</h6>
                     <a href="tel:+2250000000000" class="btn btn-sm btn-link p-0" style="color: var(--encre);">
                       <i class="bi bi-telephone me-1"></i>+225 00 00 00 00
                     </a>
@@ -593,7 +593,7 @@
                   </div>
                   <div class="flex-grow-1">
                     <span class="badge mb-1" style="background: var(--or); color: var(--nuit); font-size: 0.75rem;">Jeunesse</span>
-                    <h6 class="mb-1" style="font-family: 'Cinzel', serif;">[Nom Prénom]</h6>
+                    <h6 class="mb-1" style="font-family: 'Cinzel', serif;">[Nom PrÃ©nom]</h6>
                     <a href="tel:+2250000000000" class="btn btn-sm btn-link p-0" style="color: var(--encre);">
                       <i class="bi bi-telephone me-1"></i>+225 00 00 00 00
                     </a>
@@ -612,8 +612,8 @@
                     <img src="{{ asset('images/saint-vincent-logo.jpg') }}" class="rounded-circle" style="width: 60px; height: 60px; object-fit: cover; border: 2px solid var(--gold);" alt="Responsable">
                   </div>
                   <div class="flex-grow-1">
-                    <span class="badge mb-1" style="background: var(--or); color: var(--nuit); font-size: 0.75rem;">Charité</span>
-                    <h6 class="mb-1" style="font-family: 'Cinzel', serif;">[Nom Prénom]</h6>
+                    <span class="badge mb-1" style="background: var(--or); color: var(--nuit); font-size: 0.75rem;">CharitÃ©</span>
+                    <h6 class="mb-1" style="font-family: 'Cinzel', serif;">[Nom PrÃ©nom]</h6>
                     <a href="tel:+2250000000000" class="btn btn-sm btn-link p-0" style="color: var(--encre);">
                       <i class="bi bi-telephone me-1"></i>+225 00 00 00 00
                     </a>
@@ -632,7 +632,7 @@
 <section id="annonces" class="block">
   <div class="container" style="max-width:1100px">
     <h2 class="section-title">Annonces et rendez-vous</h2>
-    <p class="section-intro">Les dernières nouvelles de la paroisse et les prochaines dates à retenir.</p>
+    <p class="section-intro">Les derniÃ¨res nouvelles de la paroisse et les prochaines dates Ã  retenir.</p>
     
     <!-- Annonces avec affiches -->
     @if($annonces_avec_images->count() > 0)
@@ -668,7 +668,7 @@
             <time><i class="bi bi-calendar3"></i> {{ $a->publie_le->format('d/m/Y') }}</time>
           </article>
         @empty
-          <p class="empty">Aucune information pour le moment. Revenez bientôt.</p>
+          <p class="empty">Aucune information pour le moment. Revenez bientÃ´t.</p>
         @endforelse
       </div>
       
@@ -682,11 +682,11 @@
                 <div class="event-date"><b>{{ $e->date_heure->format('d') }}</b><span>{{ $e->date_heure->translatedFormat('M') }}</span></div>
                 <div>
                   <div class="fw-semibold">{{ $e->titre }}</div>
-                  <small>{{ $e->date_heure->format('H:i') }}@if($e->lieu) · {{ $e->lieu }}@endif</small>
+                  <small>{{ $e->date_heure->format('H:i') }}@if($e->lieu) Â· {{ $e->lieu }}@endif</small>
                 </div>
               </li>
             @empty
-              <li class="empty">Rien de programmé.</li>
+              <li class="empty">Rien de programmÃ©.</li>
             @endforelse
           </ul>
         </div>
@@ -699,14 +699,14 @@
 <section id="contact" class="block">
   <div class="container" style="max-width:1100px">
     <h2 class="section-title">Nous contacter</h2>
-    <p class="section-intro">Une question, une intention de prière, une demande de sacrement ? Écrivez-nous, nous vous répondrons.</p>
+    <p class="section-intro">Une question, une intention de priÃ¨re, une demande de sacrement ? Ã‰crivez-nous, nous vous rÃ©pondrons.</p>
     <div class="row g-4">
       <div class="col-lg-5">
         <div class="contact-card h-100">
-          <div class="contact-line"><i class="bi bi-geo-alt-fill"></i><div><b>Adresse</b><span>Paroisse Saint Vincent de Paul, Abobo-Doum�<br>Abidjan, Côte d'Ivoire</span></div></div>
-          <div class="contact-line"><i class="bi bi-telephone-fill"></i><div><b>Téléphone</b><a href="tel:+2250000000000">+225 00 00 00 00 00</a></div></div>
+          <div class="contact-line"><i class="bi bi-geo-alt-fill"></i><div><b>Adresse</b><span>Paroisse Saint Vincent de Paul, Abobo-Doumé<br>Abidjan, CÃ´te d'Ivoire</span></div></div>
+          <div class="contact-line"><i class="bi bi-telephone-fill"></i><div><b>TÃ©lÃ©phone</b><a href="tel:+2250000000000">+225 00 00 00 00 00</a></div></div>
           <div class="contact-line"><i class="bi bi-envelope-fill"></i><div><b>E-mail</b><a href="mailto:contact@saintvincent-abobodoume.ci">contact@saintvincent-abobodoume.ci</a></div></div>
-          <div class="contact-line mb-0"><i class="bi bi-clock-fill"></i><div><b>Secrétariat</b><span>Lundi au vendredi, 09h00 – 17h00</span></div></div>
+          <div class="contact-line mb-0"><i class="bi bi-clock-fill"></i><div><b>SecrÃ©tariat</b><span>Lundi au vendredi, 09h00 â€“ 17h00</span></div></div>
         </div>
       </div>
       <div class="col-lg-7">
@@ -748,14 +748,14 @@
     <div class="row g-4">
       <!-- Newsletter -->
       <div class="col-lg-3 footer-section">
-        <h4>Restez informé</h4>
-        <p class="small text-muted mb-3">Recevez nos dernières annonces et événements.</p>
+        <h4>Restez informÃ©</h4>
+        <p class="small text-muted mb-3">Recevez nos derniÃ¨res annonces et Ã©vÃ©nements.</p>
         <div class="footer-newsletter">
           <input type="email" placeholder="Votre email">
           <button type="button">S'ABONNER</button>
         </div>
         <div class="mt-3">
-          <small class="text-muted">Diocèse d'Abobo Doum�</small>
+          <small class="text-muted">DiocÃ¨se d'Abobo Doumé</small>
         </div>
       </div>
 
@@ -764,7 +764,7 @@
         <h4>Liens utiles</h4>
         <ul>
           <li><a href="#accueil">Accueil</a></li>
-          <li><a href="#apropos">À propos</a></li>
+          <li><a href="#apropos">Ã€ propos</a></li>
           <li><a href="#annonces">Annonces</a></li>
           <li><a href="#contact">Contact</a></li>
           <li><a href="{{ route('login') }}">Espace de gestion</a></li>
@@ -777,7 +777,7 @@
         <ul>
           <li><a href="#">Horaires des messes</a></li>
           <li><a href="#">Sacraments</a></li>
-          <li><a href="#">Catéchèse</a></li>
+          <li><a href="#">CatÃ©chÃ¨se</a></li>
           <li><a href="#">Mouvements</a></li>
           <li><a href="#">CEB</a></li>
         </ul>
@@ -793,7 +793,7 @@
         <h4>Contact</h4>
         <ul>
           <li><i class="bi bi-geo-alt me-2"></i>Paroisse Saint Vincent de Paul</li>
-          <li><i class="bi bi-geo-alt me-2"></i>Abobo-Doum�, Abidjan</li>
+          <li><i class="bi bi-geo-alt me-2"></i>Abobo-Doumé, Abidjan</li>
           <li><i class="bi bi-telephone me-2"></i>+225 00 00 00 00 00</li>
           <li><i class="bi bi-envelope me-2"></i>contact@saintvincent-abobodoume.ci</li>
           <li><i class="bi bi-clock me-2"></i>Lun-Ven: 09h00-17h00</li>
@@ -805,10 +805,10 @@
     <div class="footer-bottom">
       <div class="row align-items-center">
         <div class="col-md-6">
-          <p class="mb-1">© {{ now()->year }} Paroisse Saint Vincent de Paul d'Abobo Doum�. Tous droits réservés.</p>
+          <p class="mb-1">Â© {{ now()->year }} Paroisse Saint Vincent de Paul d'Abobo Doumé. Tous droits rÃ©servÃ©s.</p>
           <div class="developer-credit">
-            <span>Développé par</span>
-            <a href="https://wa.me/2250715085142" target="_blank" rel="noopener noreferrer" aria-label="Contacter le développeur sur WhatsApp" class="author-logo-wrap">
+            <span>DÃ©veloppÃ© par</span>
+            <a href="https://wa.me/2250715085142" target="_blank" rel="noopener noreferrer" aria-label="Contacter le dÃ©veloppeur sur WhatsApp" class="author-logo-wrap">
               <img src="{{ asset('images/codyng.png') }}" alt="Codyng - Yves Roland N." class="author-logo">
             </a>
             <br>
@@ -845,7 +845,7 @@
     }
     window.addEventListener('scroll', onScroll, {passive:true});
     onScroll();
-    // Referme le menu mobile après un clic
+    // Referme le menu mobile aprÃ¨s un clic
     links.forEach(function(a){
       a.addEventListener('click', function(){
         var m = document.getElementById('menu');
