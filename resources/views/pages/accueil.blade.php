@@ -1,5 +1,5 @@
 ﻿@extends('layouts.public')
-@section('titre', 'Accueil â€” Paroisse Saint Vincent de Paul d\'Abobo DoumÃ©')
+@section('titre', 'Accueil — Paroisse Saint Vincent de Paul d\'Abobo Doumé')
 @section('content')
 <style>
   #apropos{background:var(--ivoire)}
@@ -94,7 +94,7 @@
 
   .hero-actions{ display:flex; flex-wrap:wrap; gap:.8rem; justify-content:center; }
 
-  /* Volet droit : Carrousel d'images dÃ©filantes */
+  /* Volet droit : Carrousel d'images défilantes */
   .hero-right{
     position:absolute;
     inset:0 0 0 52%;
@@ -196,7 +196,7 @@
     .hero-actions .btn{ width:100%; justify-content:center; }
   }
 
-  /* Section Mot du curÃ© */
+  /* Section Mot du curé */
   .ap-section{ padding: 4rem 0; }
   .ap-cure-photo{ text-align: center; }
   .ap-cure-photo img{
@@ -233,14 +233,14 @@
   <div class="hero-left">
     <div class="hero-content">
       <div class="hero-badge">
-        <i class="bi bi-geo-alt-fill"></i> DiocÃ¨se de Yopougon &bull; Abobo-DoumÃ©
+        <i class="bi bi-geo-alt-fill"></i> Diocèse de Yopougon &bull; Abobo-Doumé
       </div>
       <img src="{{ asset('images/saint-vincent-logo.jpg') }}" class="crest d-block mx-auto" alt="Saint Vincent de Paul">
       <h1>Saint Vincent de Paul</h1>
-      <p class="sub">D'Abobo DoumÃ© â€” ApÃ´tre de la CharitÃ©</p>
+      <p class="sub">D'Abobo Doumé — Apôtre de la Charité</p>
       <span class="hero-line"></span>
       <p class="verse">
-        Â« Que tout se fasse dans la charitÃ© Â» <small style="display:block; opacity:.85; font-style:italic;">(1 Corinthiens 16, 14)</small>
+        « Que tout se fasse dans la charité » <small style="display:block; opacity:.85; font-style:italic;">(1 Corinthiens 16, 14)</small>
         <b>Une paroisse fervente, fraternelle et solidaire au service de tous.</b>
       </p>
       <div class="hero-actions mt-3">
@@ -248,13 +248,13 @@
           <i class="bi bi-heart-fill text-danger me-2"></i>Demander une intention de messe
         </a>
         <a href="#apropos" class="btn btn-outline-light btn-lg fw-semibold">
-          <i class="bi bi-church me-2"></i>DÃ©couvrir la paroisse
+          <i class="bi bi-church me-2"></i>Découvrir la paroisse
         </a>
       </div>
     </div>
   </div>
 
-  {{-- Volet droit : LE CARROUSEL D'IMAGES DÃ‰FILANTES DANS LE HEADER --}}
+  {{-- Volet droit : LE CARROUSEL D'IMAGES DÉFILANTES DANS LE HEADER --}}
   <div class="hero-right">
     <div id="headerImageCarousel" class="carousel slide carousel-fade h-100" data-bs-ride="carousel" data-bs-interval="4000" data-bs-pause="hover">
       <!-- Indicateurs -->
@@ -271,13 +271,13 @@
       <!-- Slides du carrousel -->
       <div class="carousel-inner h-100">
         <div class="carousel-item active h-100">
-          <img src="{{ asset('images/eglise-facade.jpg') }}" class="hero-carousel-slide" alt="FaÃ§ade de la paroisse Saint Vincent de Paul d'Abobo DoumÃ©">
+          <img src="{{ asset('images/eglise-facade.jpg') }}" class="hero-carousel-slide" alt="Façade de la paroisse Saint Vincent de Paul d'Abobo Doumé">
           <div class="hero-carousel-caption">
             <div>
-              <h6>La FaÃ§ade & Le Clocher</h6>
-              <p>Paroisse Saint Vincent de Paul d'Abobo DoumÃ©</p>
+              <h6>La Façade & Le Clocher</h6>
+              <p>Paroisse Saint Vincent de Paul d'Abobo Doumé</p>
             </div>
-            <span class="badge bg-warning text-dark">Ã‰glise</span>
+            <span class="badge bg-warning text-dark">Église</span>
           </div>
         </div>
         <div class="carousel-item h-100">
@@ -285,7 +285,7 @@
           <div class="hero-carousel-caption">
             <div>
               <h6>Le Sanctuaire & La Nef</h6>
-              <p>VoÃ»te en bois noble et lieu de priÃ¨re eucharistique</p>
+              <p>Voûte en bois noble et lieu de prière eucharistique</p>
             </div>
             <span class="badge bg-warning text-dark">Sanctuaire</span>
           </div>
@@ -294,56 +294,56 @@
           <img src="{{ asset('images/saint-vincent-enfants.jpg') }}" class="hero-carousel-slide" alt="Saint Vincent de Paul avec les orphelins">
           <div class="hero-carousel-caption">
             <div>
-              <h6>PÃ¨re des Pauvres & des Orphelins</h6>
-              <p>Saint Vincent au service des enfants dÃ©laissÃ©s</p>
+              <h6>Père des Pauvres & des Orphelins</h6>
+              <p>Saint Vincent au service des enfants délaissés</p>
             </div>
-            <span class="badge bg-danger text-white">CharitÃ©</span>
+            <span class="badge bg-danger text-white">Charité</span>
           </div>
         </div>
         <div class="carousel-item h-100">
           <img src="{{ asset('images/saint-vincent-croix.jpg') }}" class="hero-carousel-slide" alt="Saint Vincent tenant le crucifix">
           <div class="hero-carousel-caption">
             <div>
-              <h6>Le CÅ“ur uni au Crucifix</h6>
-              <p>Ferveur sacerdotale et priÃ¨re au Christ Sauveur</p>
+              <h6>Le Cœur uni au Crucifix</h6>
+              <p>Ferveur sacerdotale et prière au Christ Sauveur</p>
             </div>
-            <span class="badge bg-warning text-dark">PriÃ¨re</span>
+            <span class="badge bg-warning text-dark">Prière</span>
           </div>
         </div>
         <div class="carousel-item h-100">
-          <img src="{{ asset('images/saint-vincent-bebes-charite.jpg') }}" class="hero-carousel-slide" alt="Secours aux mÃ¨res et aux nouveau-nÃ©s">
+          <img src="{{ asset('images/saint-vincent-bebes-charite.jpg') }}" class="hero-carousel-slide" alt="Secours aux mères et aux nouveau-nés">
           <div class="hero-carousel-caption">
             <div>
-              <h6>Secours aux Nouveau-nÃ©s</h6>
-              <p>Accueil des tout-petits et soutien aux familles dÃ©munies</p>
+              <h6>Secours aux Nouveau-nés</h6>
+              <p>Accueil des tout-petits et soutien aux familles démunies</p>
             </div>
             <span class="badge bg-danger text-white">Secours</span>
           </div>
         </div>
         <div class="carousel-item h-100">
-          <img src="{{ asset('images/saint-vincent-dames-charite.jpg') }}" class="hero-carousel-slide" alt="Saint Vincent et les Dames de la CharitÃ©">
+          <img src="{{ asset('images/saint-vincent-dames-charite.jpg') }}" class="hero-carousel-slide" alt="Saint Vincent et les Dames de la Charité">
           <div class="hero-carousel-caption">
             <div>
-              <h6>Dames & SÅ“urs de la CharitÃ©</h6>
-              <p>Visite et soins des pauvres et des malades Ã  domicile</p>
+              <h6>Dames & Sœurs de la Charité</h6>
+              <p>Visite et soins des pauvres et des malades à domicile</p>
             </div>
-            <span class="badge bg-danger text-white">FraternitÃ©</span>
+            <span class="badge bg-danger text-white">Fraternité</span>
           </div>
         </div>
         <div class="carousel-item h-100">
-          <img src="{{ asset('images/saint-vincent-halo.jpg') }}" class="hero-carousel-slide" alt="Saint Vincent de Paul ApÃ´tre de la CharitÃ©">
+          <img src="{{ asset('images/saint-vincent-halo.jpg') }}" class="hero-carousel-slide" alt="Saint Vincent de Paul Apôtre de la Charité">
           <div class="hero-carousel-caption">
             <div>
-              <h6>Â« Tout faire avec CharitÃ© Â»</h6>
-              <p>Notre saint patron veille sur notre communautÃ©</p>
+              <h6>« Tout faire avec Charité »</h6>
+              <p>Notre saint patron veille sur notre communauté</p>
             </div>
             <span class="badge bg-warning text-dark">Patron</span>
           </div>
         </div>
       </div>
 
-      <!-- ContrÃ´les flÃ©chÃ©s -->
-      <button class="carousel-control-prev" type="button" data-bs-target="#headerImageCarousel" data-bs-slide="prev" aria-label="PrÃ©cÃ©dent">
+      <!-- Contrôles fléchés -->
+      <button class="carousel-control-prev" type="button" data-bs-target="#headerImageCarousel" data-bs-slide="prev" aria-label="Précédent">
         <i class="bi bi-chevron-left"></i>
       </button>
       <button class="carousel-control-next" type="button" data-bs-target="#headerImageCarousel" data-bs-slide="next" aria-label="Suivant">
@@ -394,15 +394,15 @@
           <i class="bi bi-candle-fill text-danger me-1"></i> Nouveau service paroissial
         </span>
         <h2 class="h3 fw-bold text-dark mt-2 mb-2" style="font-family:'Cinzel',serif">
-          Faites cÃƒÂ©lÃƒÂ©brer une messe sans vous dÃƒÂ©placer
+          Faites célébrer une messe sans vous déplacer
         </h2>
         <p class="text-muted mb-3" style="font-size:1.05rem">
-          Vous pouvez dÃƒÂ©sormais confier vos intentions de priÃƒÂ¨re (Action de grÃƒÂ¢ce, Repos d'un dÃƒÂ©funt, GuÃƒÂ©rison, Examen...) directement depuis chez vous. RÃƒÂ©glez votre offrande en toute sÃƒÂ©curitÃƒÂ© via <strong>GeniusPay</strong> (Wave, Orange Money, MTN, Moov ou Carte bancaire) et recevez immÃƒÂ©diatement votre reÃƒÂ§u officiel de messe.
+          Vous pouvez désormais confier vos intentions de prière (Action de grâce, Repos d'un défunt, Guérison, Examen...) directement depuis chez vous. Réglez votre offrande en toute sécurité via <strong>GeniusPay</strong> (Wave, Orange Money, MTN, Moov ou Carte bancaire) et recevez immédiatement votre reçu officiel de messe.
         </p>
         <div class="d-flex flex-wrap gap-3 small text-muted">
-          <span><i class="bi bi-check-circle-fill text-success me-1"></i> Offrande sÃƒÂ©curisÃƒÂ©e</span>
+          <span><i class="bi bi-check-circle-fill text-success me-1"></i> Offrande sécurisée</span>
           <span><i class="bi bi-check-circle-fill text-success me-1"></i> Tirage hebdomadaire garanti</span>
-          <span><i class="bi bi-check-circle-fill text-success me-1"></i> ReÃƒÂ§u officiel PDF instantanÃƒÂ©</span>
+          <span><i class="bi bi-check-circle-fill text-success me-1"></i> Reçu officiel PDF instantané</span>
         </div>
       </div>
       <div class="col-lg-4 text-lg-end">
@@ -415,22 +415,22 @@
 </section>
 
 
-{{-- ================= Ãƒâ‚¬ PROPOS ================= --}}
+{{-- ================= À PROPOS ================= --}}
 <section id="apropos" class="block">
   <div class="container" style="max-width:1100px">
-    <h2 class="section-title">Paroisse Saint Vincent de Paul d'Abobo DoumÃƒÂ©</h2>
-    <p class="section-intro">DÃƒÂ©couvrez notre communautÃƒÂ© ÃƒÂ  travers le mot de notre curÃƒÂ©, notre clergÃƒÂ© dÃƒÂ©vouÃƒÂ© et les mouvements paroissiaux.</p>
+    <h2 class="section-title">Paroisse Saint Vincent de Paul d'Abobo Doumé</h2>
+    <p class="section-intro">Découvrez notre communauté à travers le mot de notre curé, notre clergé dévoué et les mouvements paroissiaux.</p>
 
 
-    <!-- PrÃƒÂ©sentation du clergÃƒÂ© -->
+    <!-- Présentation du clergé -->
     <div class="card border-0 shadow-sm" style="border-radius: 1rem;">
       <div class="card-body p-4 p-lg-5">
         <h3 class="h4 mb-4" style="font-family: 'Cinzel', serif; color: var(--or);">
-          <i class="bi bi-people-fill me-2"></i>Notre clergÃƒÂ©
+          <i class="bi bi-people-fill me-2"></i>Notre clergé
         </h3>
         <p class="text-muted mb-4">
-          Notre clergÃƒÂ© se dÃƒÂ©voue au service spirituel et pastoral de notre communautÃƒÂ©.
-          Chaque membre apporte sa contribution ÃƒÂ  la vie de notre paroisse.
+          Notre clergé se dévoue au service spirituel et pastoral de notre communauté.
+          Chaque membre apporte sa contribution à la vie de notre paroisse.
         </p>
 
         <div class="row g-4">
@@ -444,14 +444,14 @@
                 <img src="{{ asset('images/saint-vincent-logo.jpg') }}" class="rounded-circle" style="width: 120px; height: 120px; object-fit: cover; border: 3px solid var(--or);" alt="{{ $membre->nom_complet }}">
                 @endif
               </div>
-              <h5 class="mb-1" style="font-family: 'Cinzel', serif;">PÃƒÂ¨re {{ $membre->nom_complet }}</h5>
+              <h5 class="mb-1" style="font-family: 'Cinzel', serif;">Père {{ $membre->nom_complet }}</h5>
               <p class="text-muted small mb-2">{{ \App\Models\Clerge::ROLES[$membre->role] ?? $membre->role }}</p>
-              <p class="small text-muted">{{ $membre->biographie ?? 'Membre du clergÃƒÂ© de la paroisse.' }}</p>
+              <p class="small text-muted">{{ $membre->biographie ?? 'Membre du clergé de la paroisse.' }}</p>
             </div>
           </div>
           @empty
           <div class="col-12">
-            <p class="text-muted text-center">Aucun membre du clergÃƒÂ© enregistrÃƒÂ© pour le moment.</p>
+            <p class="text-muted text-center">Aucun membre du clergé enregistré pour le moment.</p>
           </div>
           @endforelse
         </div>
@@ -465,7 +465,7 @@
           <i class="bi bi-person-workspace me-2"></i>Conseil de la paroisse
         </h3>
         <p class="text-muted mb-4">
-          Le conseil de la paroisse assiste le curÃƒÂ© dans la gestion administrative et pastorale de la communautÃƒÂ©.
+          Le conseil de la paroisse assiste le curé dans la gestion administrative et pastorale de la communauté.
         </p>
 
         <div class="row g-4">
@@ -492,7 +492,7 @@
           </div>
           @empty
           <div class="col-12">
-            <p class="text-muted text-center">Aucun membre du conseil enregistrÃƒÂ©.</p>
+            <p class="text-muted text-center">Aucun membre du conseil enregistré.</p>
           </div>
           @endforelse
         </div>
@@ -506,7 +506,7 @@
           <i class="bi bi-music-note-beamed me-2"></i>Responsables de mouvements
         </h3>
         <p class="text-muted mb-4">
-          Nos mouvements paroissiaux sont animÃƒÂ©s par des responsables dÃƒÂ©vouÃƒÂ©s qui organisent les activitÃƒÂ©s spirituelles et sociales.
+          Nos mouvements paroissiaux sont animés par des responsables dévoués qui organisent les activités spirituelles et sociales.
         </p>
 
         <div class="row g-4">
@@ -537,7 +537,7 @@
           </div>
           @empty
           <div class="col-12">
-            <p class="text-muted text-center">Aucun mouvement paroissial enregistrÃƒÂ©.</p>
+            <p class="text-muted text-center">Aucun mouvement paroissial enregistré.</p>
           </div>
           @endforelse
         </div>
@@ -550,7 +550,7 @@
 <section id="annonces" class="block">
   <div class="container" style="max-width:1100px">
     <h2 class="section-title">Annonces et rendez-vous</h2>
-    <p class="section-intro">Les derniÃƒÂ¨res nouvelles de la paroisse et les prochaines dates ÃƒÂ  retenir.</p>
+    <p class="section-intro">Les dernières nouvelles de la paroisse et les prochaines dates à retenir.</p>
 
     <div class="row g-5">
 
@@ -558,7 +558,7 @@
       <aside class="col-lg-4 order-first order-lg-last" aria-label="Prochains rendez-vous">
         <div class="an-agenda">
           <h3><i class="bi bi-calendar-event-fill"></i>Prochains rendez-vous</h3>
-          <p class="an-intro">Les ÃƒÂ©vÃƒÂ©nements ÃƒÂ  venir :</p>
+          <p class="an-intro">Les événements à venir :</p>
           <ul>
             @if(isset($evenements))
               @forelse($evenements as $e)
@@ -566,14 +566,14 @@
                   <div class="an-date" aria-hidden="true">{{ $e->date_heure->format('d') }}</div>
                   <div>
                     <div class="fw-semibold">{{ $e->titre }}</div>
-                    <small>{{ $e->date_heure->format('H:i') }}@if($e->lieu) Ã‚Â· {{ $e->lieu }}@endif</small>
+                    <small>{{ $e->date_heure->format('H:i') }}@if($e->lieu) · {{ $e->lieu }}@endif</small>
                   </div>
                 </li>
               @empty
-                <li class="an-vide">Rien de programmÃƒÂ©.</li>
+                <li class="an-vide">Rien de programmé.</li>
               @endforelse
             @else
-              <li class="an-vide">Rien de programmÃƒÂ©.</li>
+              <li class="an-vide">Rien de programmé.</li>
             @endif
           </ul>
         </div>
@@ -618,10 +618,10 @@
               </div>
             </article>
           @empty
-            <p class="an-vide">Aucune information pour le moment. Revenez bientÃƒÂ´t.</p>
+            <p class="an-vide">Aucune information pour le moment. Revenez bientôt.</p>
           @endforelse
         @else
-          <p class="an-vide">Aucune information pour le moment. Revenez bientÃƒÂ´t.</p>
+          <p class="an-vide">Aucune information pour le moment. Revenez bientôt.</p>
         @endif
 
       </div>
