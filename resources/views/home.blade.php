@@ -303,23 +303,24 @@
   <div class="container" style="max-width:1100px">
     <img src="{{ asset('images/saint-vincent-logo.jpg') }}" class="crest" alt="Saint Vincent de Paul">
     <h1>Paroisse Saint Vincent de Paul</h1>
-    <p class="sub">d'Abobo Doumé</p>
-    <p class="verse">Â« Saint Vincent de Paul, dÃ©fendez-nous dans le combat. Â» <b>Une communautÃ© qui prie, se rassemble et sert.</b></p>
+    <p class="sub">d'Abobo Doumé &bull; Diocèse de Yopougon</p>
+    <p class="verse">« Tout ce que vous faites, faites-le avec charité » <b>Une communauté de prière, de fraternité et de charité active.</b></p>
     <div class="hero-actions">
-      <a href="#annonces" class="btn btn-gold btn-lg px-4"><i class="bi bi-megaphone me-2"></i>Voir les annonces</a>
+      <a href="{{ route('intentions.en-ligne.create') }}" class="btn btn-gold btn-lg px-4 shadow"><i class="bi bi-heart-fill me-2"></i>Demander une intention de messe</a>
+      <a href="#annonces" class="btn btn-outline-light-soft btn-lg px-4"><i class="bi bi-megaphone me-2"></i>Voir les annonces</a>
       <a href="#contact" class="btn btn-outline-light-soft btn-lg px-4"><i class="bi bi-envelope me-2"></i>Nous contacter</a>
     </div>
   </div>
 </header>
 
-{{-- Horaires (Ã  adapter) --}}
+{{-- Horaires des messes --}}
 <div class="times">
   <div class="container" style="max-width:1100px">
     <div class="times-card">
       <div class="row g-0">
-        <div class="col-md-4 time-item"><i class="bi bi-brightness-high"></i><div><b>Messe dominicale</b><span>Dimanche Ã  07h00 - Dimanche 9h00</span></div></div>
-        <div class="col-md-4 time-item"><i class="bi bi-book"></i><div><b>Messe en semaine</b><span>Du mardi au vendredi Ã  06h30</span></div></div>
-        <div class="col-md-4 time-item"><i class="bi bi-person-heart"></i><div><b>Confessions</b><span>Samedi de 16h00 Ã  17h30</span></div></div>
+        <div class="col-md-4 time-item"><i class="bi bi-brightness-high"></i><div><b>Messes Dominicales</b><span>Dimanche : 07h00, 09h00, 11h00, 18h30</span></div></div>
+        <div class="col-md-4 time-item"><i class="bi bi-book"></i><div><b>Messes en Semaine</b><span>Mar-Ven : 06h30 & 19h00 &bull; Samedi : 06h30 & 18h30</span></div></div>
+        <div class="col-md-4 time-item"><i class="bi bi-person-heart"></i><div><b>Confessions & Écoute</b><span>Samedi de 16h00 à 17h30</span></div></div>
       </div>
     </div>
   </div>

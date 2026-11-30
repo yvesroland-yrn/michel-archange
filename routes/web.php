@@ -96,6 +96,8 @@ Route::middleware('auth')->group(function () {
         Route::post('intentions/tirage', [IntentionController::class, 'effectuerTirage'])->name('intentions.effectuer-tirage');
         Route::get('intentions/liste', [IntentionController::class, 'listeSemaine'])->name('intentions.liste');
         Route::get('intentions/export', [IntentionController::class, 'exportListe'])->name('intentions.export');
+        Route::get('intentions/tirer-messe-pdf', [IntentionController::class, 'tirerMessePdf'])->name('intentions.tirer-messe-pdf');
+        Route::get('intentions/tirer-messe-word', [IntentionController::class, 'tirerMesseWord'])->name('intentions.tirer-messe-word');
         Route::get('intentions/export-pdf', [IntentionController::class, 'exportPdf'])->name('intentions.export-pdf');
         Route::get('intentions/export-word', [IntentionController::class, 'exportWord'])->name('intentions.export-word');
         Route::resource('intentions', IntentionController::class)->except('show');

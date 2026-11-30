@@ -14,24 +14,57 @@ class Intention extends Model {
 
     const TYPES = [
         'action_grace' => 'Action de grâce',
-        'repos_eternel' => 'Repos éternel',
-        'autre' => 'Autre',
+        'repos_eternel' => 'Repos éternel (Défunts)',
+        'autre' => 'Intention particulière',
     ];
 
     const JOURS_MESSE = [
-        'samedi' => 'Samedi',
         'dimanche' => 'Dimanche',
-    ];
-
-    const JOURS_MESSE_DETAILLES = [
+        'samedi' => 'Samedi',
         'lundi' => 'Lundi',
         'mardi' => 'Mardi',
         'mercredi' => 'Mercredi',
         'jeudi' => 'Jeudi',
         'vendredi' => 'Vendredi',
+    ];
+
+    const HEURES_MESSE = [
+        '06h30' => '06h30',
+        '07h00' => '07h00',
+        '09h00' => '09h00',
+        '11h00' => '11h00',
+        '18h30' => '18h30',
+        '19h00' => '19h00',
+    ];
+
+    const JOURS_MESSE_DETAILLES = [
+        // Messes dominicales (Dimanche)
+        'dimanche_7h' => 'Dimanche 07h00 (1ère Messe)',
+        'dimanche_9h' => 'Dimanche 09h00 (Messe des Familles)',
+        'dimanche_11h' => 'Dimanche 11h00 (Messe des Jeunes)',
+        'dimanche_18h30' => 'Dimanche 18h30 (Messe du Soir)',
+        // Samedi
+        'samedi_6h30' => 'Samedi 06h30 (Messe du Matin)',
+        'samedi_18h30' => 'Samedi 18h30 (Messe anticipée du Dimanche)',
         'samedi' => 'Samedi',
-        'dimanche_7h' => 'Dimanche 7h',
-        'dimanche_9h' => 'Dimanche 9h',
+        // Messes de semaine (Mardi au Vendredi)
+        'semaine_6h30' => 'Semaine (Mar-Ven) 06h30',
+        'semaine_19h' => 'Semaine (Mar-Ven) 19h00',
+        // Jours individuels
+        'lundi_6h30' => 'Lundi 06h30',
+        'lundi' => 'Lundi',
+        'mardi_6h30' => 'Mardi 06h30',
+        'mardi_19h' => 'Mardi 19h00',
+        'mardi' => 'Mardi',
+        'mercredi_6h30' => 'Mercredi 06h30',
+        'mercredi_19h' => 'Mercredi 19h00',
+        'mercredi' => 'Mercredi',
+        'jeudi_6h30' => 'Jeudi 06h30',
+        'jeudi_19h' => 'Jeudi 19h00',
+        'jeudi' => 'Jeudi',
+        'vendredi_6h30' => 'Vendredi 06h30',
+        'vendredi_19h' => 'Vendredi 19h00',
+        'vendredi' => 'Vendredi',
     ];
 
     const STATUTS = [
@@ -52,6 +85,78 @@ class Intention extends Model {
         'echoue' => 'Échoué',
         'annule' => 'Annulé',
     ];
+
+    protected static function booted()
+    {
+        static::saving(function ($intention) {
+            // Déterminer jour et heure à partir de jour_messe_detaille si présent
+            if ($intention->jour_messe_detaille) {
+                $detail = $intention->jour_messe_detaille;
+                if (str_starts_with($detail, 'dimanche')) {
+                    $intention->jour_messe = 'dimanche';
+                    if (!$intention->heure_messe) {
+                        if (str_contains($detail, '7h')) $intention->heure_messe = '07h00';
+                        elseif (str_contains($detail, '9h')) $intention->heure_messe = '09h00';
+                        elseif (str_contains($detail, '11h')) $intention->heure_messe = '11h00';
+                        elseif (str_contains($detail, '18h30')) $intention->heure_messe = '18h30';
+                    }
+                } elseif (str_starts_with($detail, 'samedi')) {
+                    $intention->jour_messe = 'samedi';
+                    if (!$intention->heure_messe) {
+                        if (str_contains($detail, '6h30')) $intention->heure_messe = '06h30';
+                        elseif (str_contains($detail, '18h30')) $intention->heure_messe = '18h30';
+                    }
+                } elseif (str_starts_with($detail, 'lundi')) {
+                    $intention->jour_messe = 'lundi';
+                    if (!$intention->heure_messe && str_contains($detail, '6h30')) $intention->heure_messe = '06h30';
+                } elseif (str_starts_with($detail, 'mardi')) {
+                    $intention->jour_messe = 'mardi';
+                    if (!$intention->heure_messe) {
+                        if (str_contains($detail, '6h30')) $intention->heure_messe = '06h30';
+                        elseif (str_contains($detail, '19h')) $intention->heure_messe = '19h00';
+                    }
+                } elseif (str_starts_with($detail, 'mercredi')) {
+                    $intention->jour_messe = 'mercredi';
+                    if (!$intention->heure_messe) {
+                        if (str_contains($detail, '6h30')) $intention->heure_messe = '06h30';
+                        elseif (str_contains($detail, '19h')) $intention->heure_messe = '19h00';
+                    }
+                } elseif (str_starts_with($detail, 'jeudi')) {
+                    $intention->jour_messe = 'jeudi';
+                    if (!$intention->heure_messe) {
+                        if (str_contains($detail, '6h30')) $intention->heure_messe = '06h30';
+                        elseif (str_contains($detail, '19h')) $intention->heure_messe = '19h00';
+                    }
+                } elseif (str_starts_with($detail, 'vendredi')) {
+                    $intention->jour_messe = 'vendredi';
+                    if (!$intention->heure_messe) {
+                        if (str_contains($detail, '6h30')) $intention->heure_messe = '06h30';
+                        elseif (str_contains($detail, '19h')) $intention->heure_messe = '19h00';
+                    }
+                } elseif (str_starts_with($detail, 'semaine')) {
+                    if (!$intention->heure_messe) {
+                        if (str_contains($detail, '6h30')) $intention->heure_messe = '06h30';
+                        elseif (str_contains($detail, '19h')) $intention->heure_messe = '19h00';
+                    }
+                }
+            }
+
+            // Si date_messe est présente mais jour_messe est vide, calculer le jour de la semaine
+            if ($intention->date_messe && empty($intention->jour_messe)) {
+                $days = [
+                    0 => 'dimanche',
+                    1 => 'lundi',
+                    2 => 'mardi',
+                    3 => 'mercredi',
+                    4 => 'jeudi',
+                    5 => 'vendredi',
+                    6 => 'samedi',
+                ];
+                $dayNum = $intention->date_messe->dayOfWeek;
+                $intention->jour_messe = $days[$dayNum] ?? 'dimanche';
+            }
+        });
+    }
 
     public function user() { return $this->belongsTo(User::class); }
 
@@ -211,5 +316,63 @@ class Intention extends Model {
     public function isPayeeEnLigne(): bool
     {
         return $this->origine === 'en_ligne' && $this->paiement_statut === 'paye';
+    }
+
+    // Obtenir l'heure de messe formatée
+    public function getHeureMesseLibelleAttribute(): string
+    {
+        return $this->heure_messe ?? (self::HEURES_MESSE[$this->heure_messe] ?? '-');
+    }
+
+    // Filtrer les intentions par date, jour, heure, type, statut, etc.
+    public function scopeFiltrerMesse($query, array $filtres = [])
+    {
+        // 1. Filtre par date exacte
+        if (!empty($filtres['date'])) {
+            $query->whereDate('date_messe', $filtres['date']);
+        }
+
+        // 2. Filtre par jour (dimanche, samedi, etc.)
+        if (!empty($filtres['jour']) && $filtres['jour'] !== 'tous') {
+            $jour = strtolower(trim($filtres['jour']));
+            $query->where(function ($q) use ($jour) {
+                $q->where('jour_messe', $jour)
+                  ->orWhere('jour_messe_detaille', 'like', $jour . '%');
+            });
+        }
+
+        // 3. Filtre par heure (06h30, 07h00, 09h00, 11h00, 18h30, 19h00)
+        if (!empty($filtres['heure']) && $filtres['heure'] !== 'tous') {
+            $heure = trim($filtres['heure']);
+            $cleaned = str_replace([':', 'H'], ['h', 'h'], $heure);
+            $short = preg_replace('/^0?(\d+)h00?$/', '$1h', $cleaned);
+            $query->where(function ($q) use ($heure, $cleaned, $short) {
+                $q->where('heure_messe', $heure)
+                  ->orWhere('heure_messe', $cleaned)
+                  ->orWhere('jour_messe_detaille', 'like', '%' . $heure . '%')
+                  ->orWhere('jour_messe_detaille', 'like', '%' . $short . '%');
+            });
+        }
+
+        // 4. Filtre par type (action_grace, repos_eternel, autre)
+        if (!empty($filtres['type']) && $filtres['type'] !== 'tous') {
+            $query->where('type', $filtres['type']);
+        }
+
+        // 5. Filtre par statut
+        if (!empty($filtres['statut']) && $filtres['statut'] !== 'tous') {
+            $query->where('statut', $filtres['statut']);
+        }
+
+        // 6. Filtre par origine
+        if (!empty($filtres['origine']) && $filtres['origine'] !== 'tous') {
+            if ($filtres['origine'] === 'en_ligne_paye') {
+                $query->where('origine', 'en_ligne')->where('paiement_statut', 'paye');
+            } else {
+                $query->where('origine', $filtres['origine']);
+            }
+        }
+
+        return $query;
     }
 }
