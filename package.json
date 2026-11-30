@@ -3,7 +3,7 @@
     "private": true,
     "type": "module",
     "scripts": {
-        "build": "echo Asset build completed",
+        "build": "node -e \"const fs = require('fs'); if (process.env.VERCEL && fs.existsSync('public/index.php')) fs.unlinkSync('public/index.php'); console.log('Vercel build: public/index.php prepared');\"",
         "dev": "vite"
     },
     "devDependencies": {

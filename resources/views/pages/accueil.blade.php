@@ -147,43 +147,102 @@
     font-size: 0.75rem;
     color: rgba(255,255,255,0.85);
   }
+  .hero-right .carousel-indicators {
+    z-index: 10;
+    margin-bottom: 12px;
+  }
   .hero-right .carousel-indicators [data-bs-target] {
-    width: 20px;
-    height: 3px;
+    width: 26px;
+    height: 4px;
     border-radius: 2px;
-    background-color: rgba(255,255,255,0.6);
+    background-color: rgba(255,255,255,0.7);
     border: none;
-    margin: 0 3px;
+    margin: 0 4px;
+    opacity: 0.7;
+    transition: all 0.3s ease;
   }
   .hero-right .carousel-indicators .active {
-    width: 32px;
+    width: 38px;
     background-color: var(--or);
+    opacity: 1;
   }
   .hero-right .carousel-control-prev,
   .hero-right .carousel-control-next {
-    width: 44px;
-    height: 44px;
-    top: 50%;
+    width: 48px;
+    height: 48px;
+    top: 50% !important;
+    bottom: auto !important;
     transform: translateY(-50%);
     border-radius: 50%;
-    background: rgba(0,0,0,0.45);
-    border: 1px solid rgba(197,155,39,0.5);
-    color: #fff;
-    display: flex;
+    background: rgba(30, 5, 5, 0.82) !important;
+    border: 2px solid var(--or) !important;
+    color: var(--or-clair) !important;
+    display: flex !important;
     align-items: center;
     justify-content: center;
-    margin: 0 10px;
-    opacity: 0.75;
-    transition: opacity 0.3s ease, background 0.3s ease;
+    margin: 0 12px;
+    opacity: 0.95 !important;
+    z-index: 10;
+    transition: all 0.3s ease;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.5);
   }
-  .hero-right:hover .carousel-control-prev,
-  .hero-right:hover .carousel-control-next {
-    opacity: 1;
+  .hero-right .carousel-control-prev i,
+  .hero-right .carousel-control-next i {
+    font-size: 1.5rem;
+    color: var(--or-clair);
+    line-height: 1;
   }
   .hero-right .carousel-control-prev:hover,
   .hero-right .carousel-control-next:hover {
-    background: var(--bordeaux);
-    border-color: var(--or);
+    background: var(--bordeaux) !important;
+    border-color: var(--or-clair) !important;
+    transform: translateY(-50%) scale(1.08);
+    opacity: 1 !important;
+  }
+
+  /* Boutons Hero */
+  .btn-hero-primary {
+    background: linear-gradient(135deg, #E8C564 0%, #C59B27 100%);
+    color: #250505 !important;
+    font-weight: 700;
+    font-size: 1.02rem;
+    border: 1.5px solid #F2D98A;
+    border-radius: 10px;
+    padding: 10px 22px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.35);
+    text-decoration: none;
+    transition: all 0.3s ease;
+  }
+  .btn-hero-primary:hover {
+    background: #FFFFFF;
+    color: #7A1515 !important;
+    border-color: #FFFFFF;
+    transform: translateY(-2px);
+    box-shadow: 0 10px 25px rgba(197, 155, 39, 0.45);
+  }
+  .btn-hero-secondary {
+    background: rgba(255, 255, 255, 0.12);
+    color: #FFFFFF !important;
+    font-weight: 600;
+    font-size: 1.02rem;
+    border: 1.5px solid rgba(255, 255, 255, 0.55);
+    border-radius: 10px;
+    padding: 10px 20px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    text-decoration: none;
+    backdrop-filter: blur(6px);
+    transition: all 0.3s ease;
+  }
+  .btn-hero-secondary:hover {
+    background: rgba(255, 255, 255, 0.28);
+    border-color: #FFFFFF;
+    color: #FFFFFF !important;
+    transform: translateY(-2px);
   }
 
   /* Mobile */
@@ -244,10 +303,10 @@
         <b>Une paroisse fervente, fraternelle et solidaire au service de tous.</b>
       </p>
       <div class="hero-actions mt-3">
-        <a href="{{ route('intentions.en-ligne.create') }}" class="btn btn-gold btn-lg fw-bold shadow">
+        <a href="{{ route('intentions.en-ligne.create') }}" class="btn-hero-primary shadow">
           <i class="bi bi-heart-fill text-danger me-2"></i>Demander une intention de messe
         </a>
-        <a href="#apropos" class="btn btn-outline-light btn-lg fw-semibold">
+        <a href="#apropos" class="btn-hero-secondary">
           <i class="bi bi-church me-2"></i>Découvrir la paroisse
         </a>
       </div>

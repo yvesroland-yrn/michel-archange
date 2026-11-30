@@ -361,15 +361,6 @@
       }
     }
 
-    /* Cacher la navbar traditionnelle sur mobile */
-    .site-nav .navbar-collapse {
-      display: none !important;
-    }
-
-    .site-nav .navbar-toggler {
-      display: none !important;
-    }
-
     /* Ajuster le padding du contenu pour éviter que le dock ne cache le contenu */
     body {
       padding-bottom: 120px;
