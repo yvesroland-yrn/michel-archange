@@ -38,8 +38,8 @@
     --grad-vincent: linear-gradient(135deg, #420A0A 0%, #7A1515 50%, #9E2424 100%);
     --ombre:     0 10px 30px -12px rgba(66, 10, 10, .28);
   }
-  html{scroll-behavior:smooth;scroll-padding-top:76px}
-  body{font-family:'Inter',system-ui,sans-serif;color:var(--encre);background:var(--ivoire);line-height:1.65}
+  html{scroll-behavior:smooth;scroll-padding-top:76px;margin:0;padding:0}
+  body{font-family:'Inter',system-ui,sans-serif;color:var(--encre);background:var(--ivoire);line-height:1.65;margin:0;padding:0;min-height:100vh;display:flex;flex-direction:column}
   h1,h2,h3,.brand-name{font-family:'Cinzel',Georgia,serif;letter-spacing:.02em}
   a{color:inherit}
   :focus-visible{outline:3px solid var(--or);outline-offset:3px}
@@ -361,9 +361,12 @@
       }
     }
 
-    /* Ajuster le padding du contenu pour éviter que le dock ne cache le contenu */
+    /* Espace intégré dans le footer mobile pour le dock (évite tout vide blanc après le footer) */
     body {
-      padding-bottom: 120px;
+      padding-bottom: 0 !important;
+    }
+    footer.site-foot {
+      padding-bottom: 6rem !important;
     }
   }
 
@@ -451,7 +454,7 @@
   .alert-ok{background:#e9f6ee;border:1px solid #b8dfc6;color:#1d5b34;border-radius:.6rem;padding:.8rem 1rem;margin-bottom:1rem}
 
   /* Pied de page */
-  footer.site-foot{background:var(--nuit);color:var(--ivoire);font-size:.92rem;position:relative;overflow:hidden}
+  footer.site-foot{background:var(--nuit);color:var(--ivoire);font-size:.92rem;position:relative;overflow:hidden;margin-top:auto;margin-bottom:0;padding-bottom:2rem}
   footer.site-foot::before{
     content:"";
     position:absolute;
@@ -911,14 +914,13 @@
     <div class="footer-bottom">
       <div class="row align-items-center">
         <div class="col-md-6">
-          <p class="mb-1">© {{ now()->year }} Paroisse Saint Vincent de Paul d'Abobo Doumé. Tous droits réservés.</p>
+          <p class="mb-2">© {{ now()->year }} Paroisse Saint Vincent de Paul d'Abobo Doumé. Tous droits réservés.</p>
           <div class="developer-credit">
             <span>Développé par</span>
             <a href="https://wa.me/2250715085142" target="_blank" rel="noopener noreferrer" aria-label="Contacter le développeur sur WhatsApp" class="author-logo-wrap">
               <img src="{{ asset('images/codyng.png') }}" alt="Codyng - Yves Roland N." class="author-logo">
             </a>
           </div>
-        </div>
         </div>
       </div>
     </div>

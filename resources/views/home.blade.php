@@ -632,8 +632,8 @@
 {{-- ================= ANNONCES ================= --}}
 <section id="annonces" class="block">
   <div class="container" style="max-width:1100px">
-    <h2 class="section-title">Annonces et rendez-vous</h2>
-    <p class="section-intro">Les dernières nouvelles de la paroisse et les prochaines dates à retenir.</p>
+    <h2 class="section-title">Annonces paroissiales</h2>
+    <p class="section-intro">Les dernières nouvelles et informations de la paroisse.</p>
     
     <!-- Annonces avec affiches -->
     @if($annonces_avec_images->count() > 0)
@@ -660,7 +660,7 @@
 
     <div class="row g-4">
       <!-- Informations paroissiales -->
-      <div class="col-lg-7">
+      <div class="col-12">
         <h3 class="h5 mb-3"><i class="bi bi-megaphone-fill me-2" style="color:var(--gold)"></i>Informations paroissiales</h3>
         @forelse($annonces_sans_images as $a)
           <article class="annonce">
@@ -671,26 +671,6 @@
         @empty
           <p class="empty">Aucune information pour le moment. Revenez bientôt.</p>
         @endforelse
-      </div>
-      
-      <!-- Prochains rendez-vous -->
-      <div class="col-lg-5">
-        <div class="agenda">
-          <h3><i class="bi bi-calendar-event-fill me-2" style="color:var(--gold)"></i>Prochains rendez-vous</h3>
-          <ul>
-            @forelse($evenements as $e)
-              <li>
-                <div class="event-date"><b>{{ $e->date_heure->format('d') }}</b><span>{{ $e->date_heure->translatedFormat('M') }}</span></div>
-                <div>
-                  <div class="fw-semibold">{{ $e->titre }}</div>
-                  <small>{{ $e->date_heure->format('H:i') }}@if($e->lieu) · {{ $e->lieu }}@endif</small>
-                </div>
-              </li>
-            @empty
-              <li class="empty">Rien de programmé.</li>
-            @endforelse
-          </ul>
-        </div>
       </div>
     </div>
   </div>
