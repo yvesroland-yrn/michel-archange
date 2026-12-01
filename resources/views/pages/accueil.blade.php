@@ -727,12 +727,38 @@
 {{-- ================= ANNONCES ================= --}}
 <section id="annonces" class="block">
   <div class="container" style="max-width:1100px">
-    <h2 class="section-title">Annonces paroissiales</h2>
-    <p class="section-intro">Les dernières nouvelles et informations de la paroisse.</p>
+    <h2 class="section-title">Annonces et rendez-vous</h2>
+    <p class="section-intro">Les dernières nouvelles de la paroisse et les prochaines dates à retenir.</p>
 
-    <div class="row g-4">
+    <div class="row g-5">
+
+      {{-- Prochains rendez-vous --}}
+      <aside class="col-lg-4 order-first order-lg-last" aria-label="Prochains rendez-vous">
+        <div class="an-agenda">
+          <h3><i class="bi bi-calendar-event-fill"></i>Prochains rendez-vous</h3>
+          <p class="an-intro">Les événements à venir :</p>
+          <ul>
+            @if(isset($evenements))
+              @forelse($evenements as $e)
+                <li>
+                  <div class="an-date" aria-hidden="true">{{ $e->date_heure->format('d') }}</div>
+                  <div>
+                    <div class="fw-semibold">{{ $e->titre }}</div>
+                    <small>{{ $e->date_heure->format('H:i') }}@if($e->lieu) · {{ $e->lieu }}@endif</small>
+                  </div>
+                </li>
+              @empty
+                <li class="an-vide">Rien de programmé.</li>
+              @endforelse
+            @else
+              <li class="an-vide">Rien de programmé.</li>
+            @endif
+          </ul>
+        </div>
+      </aside>
+
       {{-- Colonne principale --}}
-      <div class="col-12">
+      <div class="col-lg-8">
 
         @if(isset($annonces_avec_images) && $annonces_avec_images->count() > 0)
           <div class="mb-5">
