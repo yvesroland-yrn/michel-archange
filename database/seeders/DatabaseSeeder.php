@@ -38,7 +38,7 @@ class DatabaseSeeder extends Seeder
         ]);
 
         $cureUser = User::updateOrCreate(['email' => 'cure@saintvincent-abobodoume.ci'], [
-            'name' => 'Père Jean-Baptiste AKÉ (Curé)',
+            'name' => 'Père Curé Tite LATH',
             'password' => Hash::make('password'),
             'role' => 'cure',
             'permissions' => array_diff($allPermissions, ['users'])
@@ -75,13 +75,13 @@ class DatabaseSeeder extends Seeder
         // 2. CLERGÉ
         $clergesData = [
             [
-                'nom' => 'AKÉ',
-                'prenom' => 'Jean-Baptiste',
+                'nom' => 'LATH',
+                'prenom' => 'Tite',
                 'role' => 'cure',
                 'biographie' => 'Curé de la Paroisse Saint Vincent de Paul d\'Abobo Doumé. Pasteur au grand cœur, dévoué à l\'évangélisation, au soutien des familles et aux œuvres de charité envers les plus fragiles.',
                 'telephone' => '+225 25 20 00 00 00',
                 'email' => 'cure@saintvincent-abobodoume.ci',
-                'photo' => null,
+                'photo' => 'images/cure.jpeg',
                 'actif' => true,
             ],
             [
@@ -206,7 +206,7 @@ class DatabaseSeeder extends Seeder
                 'type' => 'messe',
                 'date_heure' => $now->copy()->next(Carbon::SUNDAY)->setTime(9, 0),
                 'lieu' => 'Église paroissiale Saint Vincent de Paul',
-                'celebrant' => 'Père Jean-Baptiste AKÉ (Curé)',
+                'celebrant' => 'Père Curé Tite LATH',
                 'description' => 'Animation assurée par la Grande Chorale Saint Vincent de Paul. Bénédiction des couples et des enfants.'
             ],
             [
@@ -321,7 +321,7 @@ class DatabaseSeeder extends Seeder
             'numero_acte' => 'BAPT-2024-0012',
             'date_bapteme' => '2024-04-06',
             'lieu' => 'Église Paroissiale Saint Vincent de Paul d\'Abobo Doumé',
-            'ministre' => 'Père Jean-Baptiste AKÉ',
+            'ministre' => 'Père Curé Tite LATH',
             'parrain' => 'Christian Amani',
             'marraine' => 'Viviane Kouadio',
             'pere' => 'Jean-Luc KOUASSI',
@@ -350,7 +350,7 @@ class DatabaseSeeder extends Seeder
             'conjoint_id' => $fideleModels[1]->id,
             'date_celebration' => '2015-08-22',
             'lieu' => 'Église Saint Vincent de Paul d\'Abobo Doumé',
-            'ministre' => 'Père Jean-Baptiste AKÉ',
+            'ministre' => 'Père Curé Tite LATH',
             'temoin1' => 'Christian Amani',
             'temoin2' => 'Viviane Kouadio',
             'observations' => 'Mariage célébré en présence des familles et de la communauté chrétienne.'

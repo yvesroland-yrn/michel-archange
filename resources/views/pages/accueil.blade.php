@@ -576,6 +576,33 @@
     <h2 class="section-title">Paroisse Saint Vincent de Paul d'Abobo Doumé</h2>
     <p class="section-intro">Découvrez notre communauté à travers le mot de notre curé, notre clergé dévoué et les mouvements paroissiaux.</p>
 
+    <!-- Mot du curé -->
+    <div class="card border-0 shadow-sm mb-4" style="border-radius: 1rem; overflow: hidden;">
+      <div class="row g-0 align-items-center">
+        <div class="col-lg-5" style="background: #250505;">
+          <img src="{{ asset('images/cure.jpeg') }}" class="w-100" style="aspect-ratio: 4/3; object-fit: cover; object-position: center 15%; display: block;" alt="Père Curé Tite LATH">
+        </div>
+        <div class="col-lg-7">
+          <div class="card-body p-4 p-lg-5">
+            <span class="badge rounded-pill px-3 py-2 mb-2 fw-semibold" style="background: rgba(197, 155, 39, 0.16); color: var(--bordeaux); border: 1px solid var(--or);">
+              <i class="bi bi-quote me-1"></i> Mot du Curé
+            </span>
+            <h3 class="h4 mb-3" style="font-family: 'Cinzel', serif; color: var(--bordeaux);">
+              Père Curé Tite LATH
+            </h3>
+            <p class="fst-italic text-muted mb-3" style="border-left: 3px solid var(--or); padding-left: 1rem; line-height: 1.75;">
+              « Chers paroissiens et amis de Saint Vincent de Paul d'Abobo Doumé, que la paix et la joie du Christ vivant inondent vos cœurs ! À la suite de notre grand patron, faisons rayonner l'amour et la charité au cœur de notre cité. »
+            </p>
+            <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 pt-2 border-top">
+              <small class="text-muted fw-semibold">Curé de la Paroisse Saint Vincent de Paul d'Abobo Doumé</small>
+              <a href="{{ route('apropos') }}#cure" class="btn btn-sm btn-outline-dark rounded-pill px-3" style="border-color: var(--or); color: var(--bordeaux); font-weight: 600;">
+                Lire le message complet <i class="bi bi-arrow-right ms-1"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
 
     <!-- Présentation du clergé -->
     <div class="card border-0 shadow-sm" style="border-radius: 1rem;">
@@ -593,14 +620,10 @@
           <div class="col-md-6 col-lg-4">
             <div class="text-center">
               <div class="mb-3">
-                @if($membre->photo)
-                <img src="{{ asset('storage/' . $membre->photo) }}" class="rounded-circle" style="width: 120px; height: 120px; object-fit: cover; border: 3px solid var(--or);" alt="{{ $membre->nom_complet }}">
-                @else
-                <img src="{{ asset('images/saint-vincent-logo.jpg') }}" class="rounded-circle" style="width: 120px; height: 120px; object-fit: cover; border: 3px solid var(--or);" alt="{{ $membre->nom_complet }}">
-                @endif
+                <img src="{{ $membre->portrait_url }}" class="rounded-circle shadow-sm" style="width: 132px; height: 132px; object-fit: cover; object-position: center 15%; border: 3px solid var(--or);" alt="{{ $membre->titre_nom }}">
               </div>
-              <h5 class="mb-1" style="font-family: 'Cinzel', serif;">Père {{ $membre->nom_complet }}</h5>
-              <p class="text-muted small mb-2">{{ \App\Models\Clerge::ROLES[$membre->role] ?? $membre->role }}</p>
+              <h5 class="mb-1" style="font-family: 'Cinzel', serif; color: var(--bordeaux);">{{ $membre->titre_nom }}</h5>
+              <p class="text-muted small mb-2 fw-semibold">{{ \App\Models\Clerge::ROLES[$membre->role] ?? $membre->role }}</p>
               <p class="small text-muted">{{ $membre->biographie ?? 'Membre du clergé de la paroisse.' }}</p>
             </div>
           </div>

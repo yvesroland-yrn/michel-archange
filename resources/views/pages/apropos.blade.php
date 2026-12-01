@@ -124,24 +124,25 @@
 
   /* Mot du curé */
   .ap-cure-photo { position: relative; }
-  .ap-cure-photo::before { content: ""; position: absolute; inset: 14px -14px -14px 14px; border: 2px solid var(--gold);
+  .ap-cure-photo::before { content: ""; position: absolute; inset: 12px -12px -12px 12px; border: 2px solid var(--or);
                            border-radius: 1rem; z-index: 0; }
-  .ap-cure-photo img { position: relative; z-index: 1; width: 100%; aspect-ratio: 4/5; object-fit: cover; border-radius: 1rem; }
-  .ap-quote { border-left: 4px solid var(--gold); padding-left: 1.25rem; font-size: 1.15rem; line-height: 1.8; font-style: italic; }
+  .ap-cure-photo img { position: relative; z-index: 1; width: 100%; aspect-ratio: 4/3; object-fit: cover; object-position: center 15%;
+                       border-radius: 1rem; border: 3px solid var(--or); box-shadow: 0 12px 30px rgba(66, 10, 10, .22); }
+  .ap-quote { border-left: 4px solid var(--or); padding-left: 1.25rem; font-size: 1.15rem; line-height: 1.8; font-style: italic; }
 
   /* Clergé */
-  .ap-person img { width: 100%; object-fit: cover; }
+  .ap-person img { width: 100%; object-fit: cover; object-position: center 15%; }
   .ap-clergy-main img { aspect-ratio: 4/3; border-radius: 1rem 1rem 0 0; }
-  .ap-clergy-side img { width: 96px; height: 96px; border-radius: 50%; border: 3px solid var(--gold); flex-shrink: 0; }
+  .ap-clergy-side img { width: 96px; height: 96px; border-radius: 50%; border: 3px solid var(--or); flex-shrink: 0; }
   .ap-role { display: inline-block; background: var(--or); color: var(--nuit); border-radius: 999px;
              padding: .15rem .75rem; font-size: .8rem; margin-bottom: .5rem; }
 
   /* Conseil : lignes */
   .ap-row { display: flex; align-items: center; gap: 1rem; padding: 1rem 0; border-bottom: 1px solid rgba(0,0,0,.08); }
   .ap-row:last-child { border-bottom: 0; }
-  .ap-row .role { width: 130px; flex-shrink: 0; color: var(--gold); font-family: 'Cinzel', serif; font-weight: 600; }
+  .ap-row .role { width: 130px; flex-shrink: 0; color: var(--or); font-family: 'Cinzel', serif; font-weight: 600; }
   .ap-row .nom { flex: 1; font-weight: 600; }
-  .ap-row img { width: 48px; height: 48px; border-radius: 50%; object-fit: cover; border: 2px solid var(--gold); }
+  .ap-row img { width: 48px; height: 48px; border-radius: 50%; object-fit: cover; border: 2px solid var(--or); }
   @media (max-width: 575.98px) {
     .ap-row { flex-wrap: wrap; }
     .ap-row .role { width: 100%; }
@@ -169,12 +170,12 @@
   {{-- ============ Mot du curé ============ --}}
   <section id="cure" class="ap-section">
     <div class="row g-5 align-items-center">
-      <div class="col-md-5 col-lg-4">
+      <div class="col-md-5 col-lg-5">
         <div class="ap-cure-photo">
-          <img src="{{ asset('images/cure.jpeg') }}" alt="Le curé de la paroisse">
+          <img src="{{ asset('images/cure.jpeg') }}" alt="Père Curé Tite LATH">
         </div>
       </div>
-      <div class="col-md-7 col-lg-8">
+      <div class="col-md-7 col-lg-7">
         <h2 class="ap-title"><i class="bi bi-quote"></i>Mot du curé</h2>
         <blockquote class="ap-quote mt-4 mb-4">
           Chers paroissiens et amis de Saint Vincent de Paul d'Abobo Doumé, que la paix et la joie du Christ vivant inondent vos cœurs !<br><br>
@@ -182,7 +183,7 @@
           Que ce portail numérique resserre nos liens, facilite vos démarches spirituelles et soit pour chaque famille un pont de bénédictions et de grâce.
         </blockquote>
         <p class="mb-0">
-          <strong style="font-family:'Cinzel',serif; font-size:1.15rem; color:var(--bordeaux);">Père Jean-Baptiste AKÉ</strong><br>
+          <strong style="font-family:'Cinzel',serif; font-size:1.15rem; color:var(--bordeaux);">Père Curé Tite LATH</strong><br>
           <small class="text-muted fw-semibold">Curé de la paroisse Saint Vincent de Paul d'Abobo Doumé</small>
         </p>
       </div>
@@ -199,14 +200,10 @@
     <div class="row g-4">
       <div class="col-lg-6">
         <article class="card border-0 shadow-sm h-100 ap-person ap-clergy-main" style="border-radius:1rem;">
-          @if($membre->photo)
-          <img src="{{ asset('storage/' . $membre->photo) }}" alt="{{ $membre->nom_complet }}">
-          @else
-          <img src="{{ $avatar }}" alt="{{ $membre->nom_complet }}">
-          @endif
+          <img src="{{ $membre->photo_url }}" alt="{{ $membre->titre_nom }}">
           <div class="card-body p-4">
             <span class="ap-role">{{ \App\Models\Clerge::ROLES[$membre->role] ?? $membre->role }}</span>
-            <h3 class="h5" style="font-family:'Cinzel',serif;">Père {{ $membre->nom_complet }}</h3>
+            <h3 class="h5" style="font-family:'Cinzel',serif;">{{ $membre->titre_nom }}</h3>
             <p class="text-muted mb-0">{{ $membre->biographie ?? 'Membre du clergé de la paroisse.' }}</p>
           </div>
         </article>
@@ -216,14 +213,10 @@
     @else
         <article class="card border-0 shadow-sm flex-fill ap-person ap-clergy-side" style="border-radius:1rem;">
           <div class="card-body p-4 d-flex gap-3 align-items-center">
-            @if($membre->photo)
-            <img src="{{ asset('storage/' . $membre->photo) }}" alt="{{ $membre->nom_complet }}">
-            @else
-            <img src="{{ $avatar }}" alt="{{ $membre->nom_complet }}">
-            @endif
+            <img src="{{ $membre->portrait_url }}" alt="{{ $membre->titre_nom }}">
             <div>
               <span class="ap-role">{{ \App\Models\Clerge::ROLES[$membre->role] ?? $membre->role }}</span>
-              <h3 class="h6 mb-1" style="font-family:'Cinzel',serif;">Père {{ $membre->nom_complet }}</h3>
+              <h3 class="h6 mb-1" style="font-family:'Cinzel',serif;">{{ $membre->titre_nom }}</h3>
               <p class="small text-muted mb-0">{{ $membre->biographie ?? 'Membre du clergé de la paroisse.' }}</p>
             </div>
           </div>

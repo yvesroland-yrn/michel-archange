@@ -336,7 +336,7 @@
     <div class="card border-0 shadow-sm mb-5" style="border-radius: 1rem; overflow: hidden;">
       <div class="row g-0">
         <div class="col-lg-4">
-          <img src="{{ asset('images/saint-vincent-logo.jpg') }}" class="h-100 w-100 object-fit-cover" style="min-height: 300px;" alt="Le curé de la paroisse">
+          <img src="{{ asset('images/cure.jpeg') }}" class="h-100 w-100 object-fit-cover" style="min-height: 300px; object-position: center 15%;" alt="Père Curé Tite LATH">
         </div>
         <div class="col-lg-8">
           <div class="card-body p-4 p-lg-5">
@@ -355,7 +355,7 @@
               Bienvenue dans notre communauté. Que votre visite sur ce site soit une bénédiction pour vous.
             </p>
             <div class="mt-4 pt-3 border-top">
-              <strong style="font-family: 'Cinzel', serif;">Père [Nom du Curé]</strong>
+              <strong style="font-family: 'Cinzel', serif;">Père Curé Tite LATH</strong>
               <br>
               <small class="text-muted">Curé de la Paroisse Saint Vincent de Paul d'Abobo Doumé</small>
             </div>
@@ -380,9 +380,9 @@
           <div class="col-md-6 col-lg-4">
             <div class="text-center">
               <div class="mb-3">
-                <img src="{{ asset('images/saint-vincent-logo.jpg') }}" class="rounded-circle" style="width: 120px; height: 120px; object-fit: cover; border: 3px solid var(--or);" alt="Curé">
+                <img src="{{ asset('images/cure-portrait.jpg') }}" class="rounded-circle" style="width: 120px; height: 120px; object-fit: cover; object-position: center 15%; border: 3px solid var(--or);" alt="Père Curé Tite LATH">
               </div>
-              <h5 class="mb-1" style="font-family: 'Cinzel', serif;">Père [Nom]</h5>
+              <h5 class="mb-1" style="font-family: 'Cinzel', serif;">Père Curé Tite LATH</h5>
               <p class="text-muted small mb-2">Curé</p>
               <p class="small text-muted">Responsable de la paroisse et guide spirituel de la communauté.</p>
             </div>
